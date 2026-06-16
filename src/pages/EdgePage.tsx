@@ -1,0 +1,276 @@
+import { useState, useRef, useMemo, useEffect } from 'react'
+import { parseCSV, parseJSON, OUR_FIELDS, convertRowsToTradesWithMapping } from '../lib/csvParser'
+import { detectBroker } from '../lib/brokerDetect'
+import {
+  runEdgeAnalysis, buildGenericMatrix,
+  computeReportInsights, computeTradingScore, computeImprovedScore,
+} from '../lib/edgeEngine'
+import type { BrokerDetectResult } from '../lib/brokerDetect'
+import type { Trade, EdgeAnalysisResult } from '../lib/edgeEngine'
+
+import { TXT, MUTED, MUTED2, ACCENT, BG, INP_BG, BORDER2 } from '../theme'
+import { STEPS, SAMPLE_TRADES } from './edge/EdgeShared'
+import UploadPhase from './edge/UploadPhase'
+import MapPhase from './edge/MapPhase'
+import ResultsPhase from './edge/ResultsPhase'
+import ErrorPhase from './edge/ErrorPhase'
+
+type Phase = 'upload' | 'map' | 'results' | 'error'
+
+export default function EdgePage() {
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [phase, setPhase] = useState<Phase>('upload')
+  const [headers, setHeaders] = useState<string[]>([])
+  const [parsedRows, setParsedRows] = useState<Record<string, string>[]>([])
+  const [detection, setDetection] = useState<BrokerDetectResult | null>(null)
+  const [colMap, setColMap] = useState<Record<string, string>>({})
+  const [trades, setTrades] = useState<Trade[]>([])
+  const [result, setResult] = useState<EdgeAnalysisResult | null>(null)
+  const [error, setError] = useState('')
+  const [fileName, setFileName] = useState('')
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('edge_results')
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (parsed.trades && parsed.trades.length >= 3 && parsed.result) {
+          setTrades(parsed.trades)
+          setResult(parsed.result)
+          setFileName(parsed.fileName || 'restored')
+          setPhase('results')
+        }
+      }
+    } catch {}
+  }, [])
+
+  const insights = useMemo(() => {
+    if (!result || trades.length === 0) return null
+    return computeReportInsights(trades, result)
+  }, [result, trades])
+
+  const currentScore = useMemo(() => {
+    if (trades.length === 0) return 0
+    return computeTradingScore(trades)
+  }, [trades])
+
+  const improvedScore = useMemo(() => {
+    if (trades.length === 0 || !result) return 0
+    return computeImprovedScore(trades, result)
+  }, [trades, result])
+
+  const dimensionCount = useMemo(() => {
+    if (!result) return 0
+    const keys = new Set<string>()
+    for (const e of result.topEdges) for (const k of Object.keys(e.dimensions)) keys.add(k)
+    for (const e of result.bottomEdges) for (const k of Object.keys(e.dimensions)) keys.add(k)
+    return keys.size || 0
+  }, [result])
+
+  const heatmapData = useMemo(() => {
+    if (!result || trades.length === 0) return null
+    const cells = buildGenericMatrix(trades, 'pair', 'direction', 'winRate')
+    const rows = [...new Set(cells.map(c => c.row))]
+    const cols = [...new Set(cells.map(c => c.col))]
+    if (rows.length === 0 || cols.length === 0) return null
+    const maxAbs = Math.max(...cells.map(c => Math.abs(c.value - 50)), 1)
+    return { rows, cols, cells: cells.map(c => ({ row: c.row, col: c.col, value: c.winRate - 50, count: c.count, winRate: c.winRate, totalR: 0 })), maxAbs }
+  }, [result, trades])
+
+  function handleFile(file: File) {
+    if (!file.name.match(/\.(csv|tsv|json)$/i)) {
+      setError('Please select a CSV or TSV file'); setPhase('error'); return
+    }
+    setFileName(file.name)
+    const reader = new FileReader()
+    reader.onload = () => {
+      try {
+        const text = reader.result as string
+        const { headers: h, rows: r } = file.name.endsWith('.json')
+          ? parseJSON(text)
+          : parseCSV(text, 'auto')
+        if (!h.length) throw new Error('No data found in file')
+        setHeaders(h)
+        setParsedRows(r)
+        const det = detectBroker(h, r.slice(0, 10))
+        setDetection(det)
+        const initialMap: Record<string, string> = {}
+        for (const field of OUR_FIELDS) {
+          const csvCol = det.map[field.key as keyof typeof det.map]
+          if (csvCol && h.includes(csvCol)) initialMap[field.key] = csvCol
+        }
+        setColMap(initialMap)
+        setPhase('map')
+      } catch (e: any) {
+        setError(e.message || 'Failed to parse file'); setPhase('error')
+      }
+    }
+    reader.onerror = () => { setError('Failed to read file'); setPhase('error') }
+    reader.readAsText(file)
+  }
+
+  function handleDrop(e: React.DragEvent) {
+    e.preventDefault()
+    const file = e.dataTransfer.files[0]
+    if (file) handleFile(file)
+  }
+
+  function handleSelect(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (file) handleFile(file)
+  }
+
+  function runAnalysisWith(tradeData: { date: string; pair: string; direction: 'Long' | 'Short'; pnl: number; strategy?: string; session?: string }[], label: string) {
+    try {
+      const withIds: Trade[] = tradeData.map((t, i) => ({ ...t, id: i + 1, resultR: t.pnl }))
+      const analysis = runEdgeAnalysis(withIds)
+      setTrades(withIds)
+      setResult(analysis)
+      setFileName(label)
+      setPhase('results')
+      try { localStorage.setItem('edge_results', JSON.stringify({ trades: withIds, result: analysis, fileName: label, detection: null })) } catch {}
+    } catch (e: any) {
+      setError(e.message || 'Analysis failed'); setPhase('error')
+    }
+  }
+
+  function runAnalysis() {
+    if (!detection || !parsedRows.length) return
+    try {
+      const mapped = convertRowsToTradesWithMapping(parsedRows, colMap, detection)
+      if (mapped.length < 3) throw new Error('Need at least 3 trades with valid P&L data')
+      runAnalysisWith(mapped.map(t => ({ date: t.date, pair: t.pair, direction: t.direction, pnl: t.pnl, strategy: t.strategy, session: t.session })), fileName)
+    } catch (e: any) {
+      setError(e.message || 'Analysis failed'); setPhase('error')
+    }
+  }
+
+  function loadSampleData() {
+    setPhase('upload')
+    setTimeout(() => {
+      runAnalysisWith(SAMPLE_TRADES, 'Sample Data (35 trades)')
+    }, 50)
+  }
+
+  function reset() {
+    setPhase('upload')
+    setHeaders([])
+    setParsedRows([])
+    setDetection(null)
+    setColMap({})
+    setTrades([])
+    setResult(null)
+    setError('')
+    setFileName('')
+  }
+
+  const stepIdx = phase === 'upload' ? 0 : phase === 'map' ? 1 : phase === 'results' ? 2 : 0
+
+  return (
+    <div className="edge-page" style={{ background: BG, minHeight: '100vh' }}>
+      <style>{`
+        @media(max-width:900px){
+          .edge-page .edge-header{padding:1.5rem 1.5rem 0!important;}
+          .edge-page .edge-main{padding:0 1.5rem 1.5rem!important;}
+        }
+        @media(max-width:600px){
+          .edge-page .edge-header{padding:1rem 1rem 0!important;}
+          .edge-page .edge-main{padding:0 1rem 1rem!important;}
+          .edge-page .edge-header h1{font-size:22px!important;}
+          .edge-page .edge-header>p{font-size:12px!important;}
+          .edge-page [style*="repeat(4, 1fr)"],.edge-page [style*="grid-template-columns: repeat(4, 1fr)"]{grid-template-columns:repeat(2,1fr)!important;}
+          .edge-page [style*="grid-template-columns: repeat(2, 1fr)"]{grid-template-columns:1fr!important;}
+          .edge-page .edge-step-row{flex-wrap:wrap!important;gap:8px!important;justify-content:center!important;}
+          .edge-page .edge-step-row>div{font-size:11px!important;}
+        }
+        @media(max-width:480px){
+          .edge-page .edge-header{padding:0.8rem 0.8rem 0!important;}
+          .edge-page .edge-main{padding:0 0.8rem 0.8rem!important;}
+          .edge-page .edge-header h1{font-size:18px!important;}
+          .edge-page .edge-header>p{font-size:11px!important;}
+          .edge-page [style*="repeat(4, 1fr)"],.edge-page [style*="grid-template-columns: repeat(4, 1fr)"]{grid-template-columns:1fr!important;gap:6px!important;}
+          .edge-page .edge-result-card{padding:1.2rem 0.8rem!important;}
+          .edge-page .edge-result-card>div>div{font-size:10px!important;}
+          .edge-page .edge-insight-card{min-width:0!important;padding:0.8rem!important;}
+          .edge-page .edge-locked-grid{grid-template-columns:1fr!important;}
+          .edge-page .edge-insight-cards{flex-direction:column!important;}
+          .edge-page .edge-insight-card{min-width:0!important;width:100%!important;}
+          .edge-page .edge-gauge-row{flex-direction:column!important;gap:16px!important;}
+          .edge-page .edge-gauge-row>div>svg{width:100px!important;height:100px!important;}
+          .edge-page .edge-gauge-row>div>div{font-size:20px!important;}
+          .edge-page .edge-heatmap-wrap{max-width:100%!important;padding:0.6rem!important;}
+        }
+      `}</style>
+      <div className="edge-header" style={{ maxWidth: 960, margin: '0 auto', padding: '2rem 3rem 0', textAlign: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginBottom: 8 }}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={ACCENT} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, fontWeight: 700, color: TXT, margin: 0 }}>Edge Discovery Engine</h1>
+        </div>
+        <p style={{ fontSize: 14, color: MUTED2, lineHeight: 1.6, maxWidth: 560, margin: '0 auto' }}>
+          Upload your broker CSV and discover your winning and losing trading patterns — powered by the same statistical engine as the desktop app.
+        </p>
+        <div className="edge-step-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0, marginTop: 24, marginBottom: 24 }}>
+          {STEPS.map((s, i) => (
+            <div key={s.num} style={{ display: 'flex', alignItems: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{
+                  width: 28, height: 28, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontSize: 12, fontWeight: 700, fontFamily: 'monospace',
+                  background: i <= stepIdx ? ACCENT : INP_BG,
+                  color: i <= stepIdx ? '#fff' : MUTED,
+                  border: i <= stepIdx ? 'none' : `1px solid ${BORDER2}`,
+                }}>{s.num}</div>
+                <span style={{ fontSize: 11, fontWeight: i <= stepIdx ? 600 : 400, color: i <= stepIdx ? TXT : MUTED }}>{s.label}</span>
+              </div>
+              {i < STEPS.length - 1 && (
+                <div style={{ width: 40, height: 1, background: i < stepIdx ? ACCENT : BORDER2, margin: '0 8px' }} />
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <main className="edge-main" style={{ maxWidth: 960, margin: '0 auto', padding: '0 3rem 3rem' }}>
+        {phase === 'upload' && (
+          <UploadPhase
+            inputRef={inputRef}
+            onDrop={handleDrop}
+            onSelect={handleSelect}
+            loadSampleData={loadSampleData}
+          />
+        )}
+        {phase === 'map' && (
+          <MapPhase
+            detection={detection}
+            headers={headers}
+            parsedRows={parsedRows}
+            colMap={colMap}
+            setColMap={setColMap}
+            onBack={reset}
+            onRun={runAnalysis}
+          />
+        )}
+        {phase === 'results' && result && insights && (
+          <ResultsPhase
+            result={result}
+            trades={trades}
+            fileName={fileName}
+            detection={detection}
+            insights={insights}
+            currentScore={currentScore}
+            improvedScore={improvedScore}
+            dimensionCount={dimensionCount}
+            heatmapData={heatmapData}
+            onReset={reset}
+          />
+        )}
+        {phase === 'error' && (
+          <ErrorPhase error={error} onRetry={reset} />
+        )}
+      </main>
+
+    </div>
+  )
+}
