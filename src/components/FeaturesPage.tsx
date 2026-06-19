@@ -3,7 +3,6 @@ import DashboardSection from './DashboardSection'
 import TradeLoggingSection from './TradeLoggingSection'
 import EdgeDiscoverySection from './EdgeDiscoverySection'
 import CrossAnalyzeSection from './CrossAnalyzeSection'
-import DataLabSection from './DataLabSection'
 import FormulaEngineSection from './FormulaEngineSection'
 import CsvImportSection from './CsvImportSection'
 import ThemeSettingsSection from './ThemeSettingsSection'
@@ -25,8 +24,6 @@ export default function FeaturesPage() {
       <EdgeDiscoverySection />
       <div className="divider" />
       <CrossAnalyzeSection />
-      <div className="divider" />
-      <DataLabSection />
       <div className="divider" />
       <FormulaEngineSection />
       <div className="divider" />

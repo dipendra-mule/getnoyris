@@ -42,6 +42,7 @@ const row1 = [
   { label: 'Equity Curve', node: <EquityCurveChart height={CH} /> },
   { label: 'R Distribution', node: <DistributionChart height={CH} /> },
   { label: 'Strategy Comparison', node: <StrategyComparisonChart height={CH} /> },
+  { label: 'Pie Chart', node: <StandardChartWidget data={pieData} type="pie" height={CH} /> },
 ]
 const row2 = [
   { label: 'Session × Day Heatmap', node: <SessionDayHeatmapChart height={CH} /> },
@@ -58,11 +59,7 @@ const row3 = [
   { label: 'Waterfall', node: <WaterfallChart data={waterfallData} /> },
   { label: 'Treemap', node: <TreemapChartComponent data={treemapData} /> },
   { label: 'Heatmap Grid', node: <HeatmapGridChart data={heatmapGridData} /> },
-]
-const row4 = [
-  { label: 'Pie Chart', node: <StandardChartWidget data={pieData} type="pie" height={CH} /> },
   { label: 'Horizontal Bar', node: <StandardChartWidget data={hbarData} type="bar" height={CH} horizontal /> },
-  { label: 'Bubble', node: <BubbleChartWidget data={bubbleData} height={CH} /> },
 ]
 
 function Row({ items, dir }: { items: typeof row1; dir: 'left' | 'right' }) {
@@ -87,7 +84,7 @@ export default function ChartsCollage() {
   return (
     <section className="cc-section fade-in" id="charts-collage" ref={ref} aria-label="Charts Collage">
       <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-        <div className="section-label">11 chart types</div>
+        <div className="section-label">Unlimited custom charts · 11 chart types</div>
         <h2 className="section-h">Every angle of your trading, <em>visualized</em>.</h2>
         <p className="section-desc" style={{ margin: '0.5rem auto 0' }}>
           From equity curves to bubble charts, see your performance from every dimension.
@@ -96,7 +93,6 @@ export default function ChartsCollage() {
       <Row items={row1} dir="left" />
       <Row items={row2} dir="right" />
       <Row items={row3} dir="left" />
-      <Row items={row4} dir="right" />
       <div className="chart-types" style={{ justifyContent: 'center', marginTop: '2rem', maxWidth: 700, marginLeft: 'auto', marginRight: 'auto' }}>
         {chartTypes.map((c) => (
           <span className="chart-type" key={c}>{c}</span>

@@ -14,7 +14,7 @@ export function WaterfallChart({ data }: { data: WaterfallDataPoint[] }) {
 
   let cum = 0;
   const chartData = data.map(d => {
-    if (d.isTotal) return { ...d, base: 0 };
+    if (d.isTotal) return { ...d, base: 0, displayValue: d.value };
     const base = cum;
     cum += d.value;
     return { ...d, base: d.value >= 0 ? base : base + d.value, displayValue: d.value };

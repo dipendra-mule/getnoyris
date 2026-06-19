@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import { DistributionChart } from "./charts/DistributionChart";
+import { Square, Play } from "lucide-react";
 
 interface ThemeDef {
   name: string;
@@ -182,7 +183,7 @@ export default function ThemeSettingsSection() {
                   whiteSpace: "nowrap",
                 }}
               >
-                {auto ? "■ Stop" : "▶ Auto"}
+                {auto ? <><Square size={14} /> Stop</> : <><Play size={14} /> Auto</>}
               </button>
             </div>
 
@@ -229,19 +230,19 @@ export default function ThemeSettingsSection() {
           </p>
           <div className="feature-pts">
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">100+ handcrafted themes with dedicated profit & loss color schemes</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">OKLCH-based color system for uniform perceptual brightness</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Override any color — profit, loss, accent, background — with instant live preview</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Full customization presets: 8 card styles, 6 chart schemes, font scale, border radius, animation toggles</span>
             </div>
           </div>

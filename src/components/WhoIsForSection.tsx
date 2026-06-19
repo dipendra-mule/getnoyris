@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 
 const profiles = [
@@ -19,7 +20,7 @@ export default function WhoIsForSection() {
       </p>
       <div className="sg-benefits">
         {profiles.map(p => (
-          <div className="sg-benefit" key={p}>✓ {p}</div>
+          <div className="sg-benefit" key={p}><Check size={12} style={{ display: 'inline', color: '#7ec95a', marginRight: 4 }} /> {p}</div>
         ))}
       </div>
     </section>

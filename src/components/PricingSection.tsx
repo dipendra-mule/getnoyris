@@ -1,5 +1,6 @@
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { DARK_GREEN, DARK_ACCENT } from '../theme'
+import { ArrowRight } from "lucide-react";
 
 export default function PricingSection() {
   const ref = useScrollAnimation()
@@ -37,7 +38,7 @@ export default function PricingSection() {
             <li>All future updates included</li>
           </ul>
           <button className="price-btn" onClick={() => window.open('https://noyris.app', '_blank')} aria-label="Get NOYRIS for $249">
-            Get NOYRIS for $249 →
+            Get NOYRIS for $249 <ArrowRight size={14} />
           </button>
           <p style={{ fontSize: '0.75rem', color: '#5a7a3a', textAlign: 'center', marginTop: '0.8rem', letterSpacing: '0.02em' }}>
             30-day money-back guarantee

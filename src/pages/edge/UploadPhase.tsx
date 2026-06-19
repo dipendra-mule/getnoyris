@@ -1,4 +1,5 @@
 import { MUTED2, ACCENT } from '../../theme'
+import { ArrowRight } from 'lucide-react'
 
 export default function UploadPhase({
   onDrop, onSelect, loadSampleData, inputRef,
@@ -42,7 +43,7 @@ export default function UploadPhase({
       <div style={{ marginTop: 20, fontSize: 12, color: MUTED2 }}>
         No CSV handy?{' '}
         <span onClick={loadSampleData} style={{ color: ACCENT, fontWeight: 600, cursor: 'pointer', textDecoration: 'underline' }}>
-          Try with sample data →
+          Try with sample data <ArrowRight size={12} style={{ display: 'inline', verticalAlign: 'middle' }} />
         </span>
       </div>
     </div>

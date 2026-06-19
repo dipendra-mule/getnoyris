@@ -25,6 +25,7 @@ export function CDFChart({ data }: { data: CDFDataPoint[] }) {
         <LineChart margin={{ top: 8, right: 8, bottom: 0, left: 8 }}>
           <CartesianGrid stroke={GRID} strokeDasharray="3 3" strokeOpacity={0.4} />
           <XAxis
+            type="number"
             dataKey="percentile"
             tick={TICK}
             tickLine={false}
@@ -57,6 +58,7 @@ export function CDFChart({ data }: { data: CDFDataPoint[] }) {
       <LineChart data={sorted} margin={{ top: 8, right: 8, bottom: 0, left: 8 }}>
         <CartesianGrid stroke={GRID} strokeDasharray="3 3" strokeOpacity={0.4} />
         <XAxis
+          type="number"
           dataKey="percentile"
           tick={TICK}
           tickLine={false}

@@ -106,7 +106,6 @@ export function convertRowsToTrades(
     // P&L / ResultMoney
     const pnlRaw = m.resultMoney ? row[m.resultMoney] || '0' : '0'
     const pnl = parseFloat(pnlRaw.replace(/[^0-9.\-]/g, '')) || 0
-    if (pnl === 0) continue
 
     // Result R (if available)
     const rRaw = m.resultR ? row[m.resultR] || '' : ''
@@ -172,7 +171,6 @@ export function convertRowsToTradesWithMapping(
 
     const pnlRaw = colMap.pnl ? row[colMap.pnl] || '0' : '0'
     const pnl = parseFloat(pnlRaw.replace(/[^0-9.\-]/g, '')) || 0
-    if (pnl === 0) continue
 
     const rRaw = colMap.resultR ? row[colMap.resultR] || '' : ''
     const resultR = parseFloat(rRaw.replace(/[^0-9.\-]/g, ''))

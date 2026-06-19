@@ -1,4 +1,11 @@
+import { Check, X } from 'lucide-react'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
+
+function cellValue(val: string) {
+  if (val === '✓') return <Check size={12} style={{ display: 'inline' }} />
+  if (val === '✗') return <X size={12} style={{ display: 'inline' }} />
+  return val
+}
 
 const features = [
   { label: 'Price', noyris: '$249 lifetime', tv: '$29/mo', ew: '$199/yr', ts: '$30/mo', tvz: '$22/mo' },
@@ -10,6 +17,9 @@ const features = [
   { label: '3-Phase Logging System', noyris: '✓', tv: '✗', ew: 'Partial', ts: '✗', tvz: '✗' },
   { label: 'Auto Mapping + Transform Rules', noyris: '✓', tv: 'Partial', ew: '✗', ts: '✓', tvz: 'Partial' },
   { label: 'Insights & Alerts (risk/size)', noyris: '✓', tv: '✗', ew: '✗', ts: '✗', tvz: '✗' },
+  { label: 'Risk Governor (circuit breakers + position sizing)', noyris: '✓', tv: '✗', ew: '✗', ts: '✗', tvz: '✗' },
+  { label: 'Strict Mode (block losing setups real-time)', noyris: '✓', tv: '✗', ew: '✗', ts: '✗', tvz: '✗' },
+  { label: 'Funded Account Rule Presets', noyris: '✓', tv: '✗', ew: '✗', ts: 'Partial', tvz: '✗' },
   { label: 'Trading Plan Generation', noyris: '✓', tv: '✗', ew: '✗', ts: '✗', tvz: '✗' },
   { label: 'Multi-Journal + Funded Rules', noyris: '✓', tv: '✓', ew: '✓', ts: '✗', tvz: '✓' },
   { label: '100+ Themes (profit/loss colors)', noyris: '✓', tv: '✗', ew: 'Partial', ts: '✗', tvz: '✗' },
@@ -63,7 +73,7 @@ export default function CompetitorComparison() {
                       color: c.accent ? '#7ec95a' : (f[c.key as keyof typeof f] === '✗' ? '#e05a5a' : '#555'),
                       fontWeight: c.accent ? 600 : 400,
                     }}>
-                      {f[c.key as keyof typeof f]}
+                      {cellValue(String(f[c.key as keyof typeof f]))}
                     </td>
                   ))}
                 </tr>

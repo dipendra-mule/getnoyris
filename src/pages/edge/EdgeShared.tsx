@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import type { BrokerDetectResult } from '../../lib/brokerDetect'
-import type { DayPerformance } from '../../lib/edgeEngine'
+import type { Trade, EdgeAnalysisResult, InsightReport, EdgeGroup, DayPerformance } from '../../lib/edgeEngine'
+import {
+  TrendingUp, TrendingDown, Moon, Flame, Droplets, TreePine, Star,
+  Target, BarChart3, FileText, Unlock, Lock, Check, X, ArrowRight, ArrowLeft, Circle, Zap,
+} from 'lucide-react'
+import { Brain, Microscope, Ruler } from '../../components/Icons'
 
 // ──────── MiniBar ────────
 
@@ -35,51 +40,6 @@ export function SectionDivider() {
   return <div style={{ height: 1, background: '#4a6a3a', margin: '2.5rem 0' }} />
 }
 
-// ──────── ScoreGauge ────────
-
-export function ScoreGauge({ current, improved }: { current: number; improved: number }) {
-  const r = 60, circ = 2 * Math.PI * r
-  const curOffset = circ * (1 - Math.min(current, 100) / 100)
-  const impOffset = circ * (1 - Math.min(improved, 100) / 100)
-  return (
-    <div className="edge-result-card" style={{ background: '#1c2714', borderRadius: 20, padding: '2rem', border: '1px solid rgba(255,255,255,0.08)', maxWidth: 520, margin: '0 auto' }}>
-      <div style={{ fontSize: 11, color: '#4a6a3a', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 16, textAlign: 'center' }}>Trading Efficiency Score</div>
-      <div className="edge-gauge-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 28 }}>
-        <div style={{ textAlign: 'center' }}>
-          <svg width="140" height="140" viewBox="0 0 140 140">
-            <circle cx="70" cy="70" r={r} fill="none" stroke="#243018" strokeWidth="10" />
-            <circle cx="70" cy="70" r={r} fill="none" stroke="#7ec95a" strokeWidth="10"
-              strokeDasharray={circ} strokeDashoffset={curOffset}
-              transform="rotate(-90 70 70)" strokeLinecap="round"
-              style={{ transition: 'stroke-dashoffset 0.8s ease' }}
-            />
-            <text x="70" y="56" textAnchor="middle" fill="#9abf88" fontSize="9" fontWeight="600" fontFamily="'Inter',sans-serif">Your Score</text>
-            <text x="70" y="85" textAnchor="middle" fill="#e8f0d8" fontSize="26" fontWeight="800" fontFamily="'Inter',sans-serif">{current}</text>
-          </svg>
-        </div>
-        <div style={{ fontSize: 26, color: '#7ec95a', fontWeight: 700 }}>→</div>
-        <div style={{ textAlign: 'center' }}>
-          <svg width="140" height="140" viewBox="0 0 140 140">
-            <circle cx="70" cy="70" r={r} fill="none" stroke="#243018" strokeWidth="10" />
-            <circle cx="70" cy="70" r={r} fill="none" stroke="#9cc06a" strokeWidth="10"
-              strokeDasharray={circ} strokeDashoffset={impOffset}
-              transform="rotate(-90 70 70)" strokeLinecap="round"
-              style={{ transition: 'stroke-dashoffset 0.8s ease' }}
-            />
-            <text x="70" y="56" textAnchor="middle" fill="#9abf88" fontSize="9" fontWeight="600" fontFamily="'Inter',sans-serif">Potential</text>
-            <text x="70" y="85" textAnchor="middle" fill="#e8f0d8" fontSize="26" fontWeight="800" fontFamily="'Inter',sans-serif">{improved}</text>
-          </svg>
-        </div>
-      </div>
-      <div style={{ display: 'flex', justifyContent: 'center', gap: 20, marginTop: 14, fontSize: 10, color: '#4a6a3a', fontFamily: 'monospace' }}>
-        <span>Top 10%: 80+</span>
-        <span>Average: 50</span>
-        <span style={{ color: '#7ec95a', fontWeight: 700 }}>Upside: +{improved - current}</span>
-      </div>
-    </div>
-  )
-}
-
 // ──────── ProfitDriverCard ────────
 
 export function ProfitDriverCard({ driver, sign }: { driver: { label: string; dimensions: Record<string, string>; winRate: number; profitFactor: number; expectancy: number; totalPnL: number; percentOfTotalPnL: number; count: number; confidenceLevel: string }; sign: 1 | -1 }) {
@@ -92,7 +52,7 @@ export function ProfitDriverCard({ driver, sign }: { driver: { label: string; di
   return (
     <div className="edge-result-card" style={{ background: '#1c2714', borderRadius: 20, padding: '1.8rem', border: `1px solid ${accentVar}30`, maxWidth: 600, margin: '0 auto' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-        <span style={{ fontSize: 22 }}>{isProfit ? '📈' : '📉'}</span>
+        <span style={{ display: 'flex' }}>{isProfit ? <TrendingUp size={22} style={{ color: accentVar }} /> : <TrendingDown size={22} style={{ color: accentVar }} />}</span>
         <div>
           <div style={{ fontSize: 11, fontWeight: 700, color: accentVar, textTransform: 'uppercase', letterSpacing: 0.5 }}>
             {isProfit ? 'YOUR BIGGEST PROFIT DRIVER' : 'YOUR BIGGEST PROFIT KILLER'}
@@ -120,14 +80,14 @@ export function ProfitDriverCard({ driver, sign }: { driver: { label: string; di
           { label: 'Trades', value: String(driver.count), color: '#4a6a3a' },
         ].map(s => (
           <div key={s.label} style={{ textAlign: 'center', background: '#243018', borderRadius: 8, padding: '8px 6px' }}>
-            <div style={{ fontSize: 8, color: '#4a6a3a', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 4 }}>{s.label}</div>
+            <div style={{ fontSize: 8, color: '#9abf88', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 4 }}>{s.label}</div>
             <div style={{ fontSize: 16, fontWeight: 700, color: s.color, fontFamily: 'monospace' }}>{s.value}</div>
           </div>
         ))}
       </div>
       <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 9, color: '#4a6a3a', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 3 }}>Win Rate</div>
+          <div style={{ fontSize: 9, color: '#9abf88', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 3 }}>Win Rate</div>
           <MiniBar value={driver.winRate} max={100} color={driver.winRate >= 50 ? '#7ec95a' : '#e05a5a'} height={5} />
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '4px 10px', borderRadius: 4, background: `${confColor}18` }}>
@@ -155,7 +115,7 @@ export function InsightCard({ day, data, allDays }: { day: string; data: DayPerf
   return (
     <div className="edge-insight-card" style={{ background: '#1c2714', borderRadius: 16, padding: '1.2rem', border: `1px solid ${accentColor}25`, flex: 1, minWidth: 200 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-        <span style={{ fontSize: 22 }}>{day === 'Mon' ? '🌙' : day === 'Tue' ? '🔥' : day === 'Wed' ? '💧' : day === 'Thu' ? '🌳' : '🌟'}</span>
+        <span style={{ display: 'flex', color: accentColor }}>{day === 'Mon' ? <Moon size={18} /> : day === 'Tue' ? <Flame size={18} /> : day === 'Wed' ? <Droplets size={18} /> : day === 'Thu' ? <TreePine size={18} /> : <Star size={18} />}</span>
         {(isBest || isWorst) && <span style={{ fontSize: 9, fontWeight: 700, color: accentColor, background: `${accentColor}18`, padding: '2px 8px', borderRadius: 4, letterSpacing: '0.04em' }}>{isBest ? 'BEST' : 'WEAKEST'}</span>}
       </div>
       <div style={{ fontSize: 15, fontWeight: 700, color: '#e8f0d8', marginBottom: 4 }}>{day}s</div>
@@ -164,7 +124,7 @@ export function InsightCard({ day, data, allDays }: { day: string; data: DayPerf
           ? `You perform ${isBest ? 'best' : isWorst ? 'worst' : ''} on ${day}s — ${Math.abs(data.percentBetter)}% ${data.percentBetter > 0 ? 'above' : 'below'} average`
           : `${day}s — ${data.winRate.toFixed(0)}% win rate`}
       </div>
-      <div style={{ display: 'flex', gap: 8, fontSize: 10, color: '#4a6a3a' }}>
+      <div style={{ display: 'flex', gap: 8, fontSize: 10, color: '#9abf88' }}>
         <span>WR: {data.winRate.toFixed(0)}%</span>
         <span>Exp: {data.expectancy >= 0 ? '+' : ''}{data.expectancy.toFixed(2)}R</span>
         <span>{data.count} trades</span>
@@ -174,15 +134,106 @@ export function InsightCard({ day, data, allDays }: { day: string; data: DayPerf
   )
 }
 
+// ──────── Tier 1 Sentence Generation ────────
+
+function getGroupPnL(trades: Trade[], group: EdgeGroup): number {
+  return group.tradeIds.reduce((s, id) => {
+    const t = trades.find(t => t.id === id)
+    return s + (t ? t.pnl : 0)
+  }, 0)
+}
+
+function dimLabel(dims: Record<string, string>): string {
+  return Object.values(dims).slice(0, 3).join(' ')
+}
+
+export interface Tier1Sentence {
+  text: string
+  pnl: number
+  type: 'positive' | 'negative' | 'opportunity'
+}
+
+export function generateTier1Sentences(
+  trades: Trade[],
+  analysis: EdgeAnalysisResult,
+  insights: InsightReport
+): { sentences: Tier1Sentence[]; totalCombos: number; totalCost: number; totalGain: number } {
+  const sents: Tier1Sentence[] = []
+  const topEdges = analysis.topEdges.filter(e => e.count >= 3)
+  const bottomEdges = analysis.bottomEdges.filter(e => e.count >= 3)
+  const totalCombos = topEdges.length + bottomEdges.length
+
+  let negativeSent = ''
+  let positiveSent = ''
+  let negPnL = 0
+  let posPnL = 0
+
+  if (insights.topProfitKiller) {
+    const k = insights.topProfitKiller
+    negPnL = Math.abs(k.totalPnL)
+    const label = dimLabel(k.dimensions)
+    negativeSent = k.dimensions && Object.keys(k.dimensions).length >= 2
+      ? `Your ${label} have cost you <strong>$${negPnL.toLocaleString()}</strong> over ${k.count} trades.`
+      : `Your ${label} have cost you <strong>$${negPnL.toLocaleString()}</strong> over ${k.count} trades.`
+    sents.push({ text: negativeSent, pnl: -negPnL, type: 'negative' })
+  } else if (bottomEdges.length > 0) {
+    const worst = bottomEdges[0]
+    negPnL = Math.abs(getGroupPnL(trades, worst))
+    const label = dimLabel(worst.dimensions)
+    negativeSent = `Your ${label} have cost you <strong>$${negPnL.toLocaleString()}</strong> over ${worst.count} trades.`
+    sents.push({ text: negativeSent, pnl: -negPnL, type: 'negative' })
+  }
+
+  if (insights.topProfitDriver) {
+    const d = insights.topProfitDriver
+    posPnL = d.totalPnL
+    const label = dimLabel(d.dimensions)
+    positiveSent = `Your ${label} made you <strong>+$${posPnL.toLocaleString()}</strong> over ${d.count} trades.`
+    sents.push({ text: positiveSent, pnl: posPnL, type: 'positive' })
+  } else if (topEdges.length > 0) {
+    const best = topEdges[0]
+    posPnL = getGroupPnL(trades, best)
+    const label = dimLabel(best.dimensions)
+    positiveSent = `Your ${label} made you <strong>+$${posPnL.toLocaleString()}</strong> over ${best.count} trades.`
+    sents.push({ text: positiveSent, pnl: posPnL, type: 'positive' })
+  }
+
+  if (negPnL > 0 && posPnL > 0) {
+    const opp = negPnL + posPnL
+    sents.push({
+      text: `If you cut the first and traded more of the second, you'd be sitting on <strong>$${opp.toLocaleString()}</strong> more than you are today.`,
+      pnl: opp,
+      type: 'opportunity',
+    })
+  }
+
+  return { sentences: sents, totalCombos, totalCost: negPnL, totalGain: posPnL }
+}
+
+// ──────── ComparisonStrip (short, for Tier 2 top) ────────
+
 // ──────── Constants ────────
 
+export function LockedFeatureIcon({ icon }: { icon: string }) {
+  const props = { size: 18, style: { color: '#7ec95a' } as React.CSSProperties }
+  switch (icon) {
+    case 'target': return <Target {...props} />
+    case 'brain': return <Brain size={18} />
+    case 'ruler': return <Ruler size={18} />
+    case 'chart': return <BarChart3 {...props} />
+    case 'microscope': return <Microscope size={18} />
+    case 'file': return <FileText {...props} />
+    default: return <FileText {...props} />
+  }
+}
+
 export const LOCKED_FEATURES = [
-  { icon: '🎯', title: 'Best Day + Session Combination', desc: 'Find your optimal trading schedule across all dimensions' },
-  { icon: '🧠', title: 'Market Condition Analysis', desc: 'How volatility, trend direction, and news affect your edge' },
-  { icon: '📐', title: 'Position Size Optimization', desc: 'Kelly-based sizing recommendations for each setup' },
-  { icon: '📊', title: 'Equity Curve Simulator', desc: 'Monte Carlo forward-testing of your strategy' },
-  { icon: '🔬', title: 'Full 150+ Combination Matrix', desc: 'Every pair × session × direction × day × strategy analyzed' },
-  { icon: '📄', title: 'Complete PDF Report', desc: 'Print-ready analysis for your trading journal' },
+  { icon: 'target', title: 'Best Day + Session Combination', desc: 'Find your optimal trading schedule across all dimensions' },
+  { icon: 'brain', title: 'Market Condition Analysis', desc: 'How volatility, trend direction, and news affect your edge' },
+  { icon: 'ruler', title: 'Position Size Optimization', desc: 'Kelly-based sizing recommendations for each setup' },
+  { icon: 'chart', title: 'Equity Curve Simulator', desc: 'Monte Carlo forward-testing of your strategy' },
+  { icon: 'microscope', title: 'Full 150+ Combination Matrix', desc: 'Every pair × session × direction × day × strategy analyzed' },
+  { icon: 'file', title: 'Complete PDF Report', desc: 'Print-ready analysis for your trading journal' },
 ]
 
 export const STEPS = [
@@ -251,9 +302,41 @@ export const COMPARE_ROWS = [
 export function EmailCapture({ onSubmit }: { onSubmit: (email: string) => void }) {
   const [input, setInput] = useState('')
   const [valid, setValid] = useState(true)
+  const [sending, setSending] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [error, setError] = useState('')
+
+  const handleSubmit = async () => {
+    const email = input.trim()
+    if (!email.includes('@') || !email.includes('.')) { setValid(false); return }
+    setValid(true)
+    setSending(true)
+    setError('')
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL || '/api/subscribe'
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source: 'edge-report' }),
+      })
+      if (!res.ok) throw new Error('Server error')
+      localStorage.setItem('edge_email', email)
+      onSubmit(email)
+      setSent(true)
+      setTimeout(() => setSent(false), 4000)
+    } catch (e) {
+      localStorage.setItem('edge_email', email)
+      onSubmit(email)
+      setError('Saved locally — server unavailable')
+      setTimeout(() => setError(''), 4000)
+    } finally {
+      setSending(false)
+    }
+  }
+
   return (
     <div style={{ background: '#1c2714', borderRadius: 20, padding: '1.8rem', border: '1px solid rgba(255,255,255,0.08)', textAlign: 'center', maxWidth: 460, margin: '0 auto' }}>
-      <div style={{ fontSize: 22, marginBottom: 4 }}>📄</div>
+      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 4, color: '#7ec95a' }}><FileText size={22} /></div>
       <div style={{ fontSize: 14, fontWeight: 700, color: '#e8f0d8', marginBottom: 4 }}>Get Your Free PDF Report</div>
       <div style={{ fontSize: 11, color: '#6a8a5a', lineHeight: 1.6, marginBottom: 16, maxWidth: 340, margin: '0 auto 16px' }}>
         We'll send you a print-ready PDF of this analysis — plus weekly trading insights to your inbox.
@@ -261,18 +344,26 @@ export function EmailCapture({ onSubmit }: { onSubmit: (email: string) => void }
       <div style={{ display: 'flex', gap: 8, maxWidth: 360, margin: '0 auto' }}>
         <input
           type="email" placeholder="your@email.com" value={input}
-          onChange={e => { setInput(e.target.value); setValid(true) }}
+          onChange={e => { setInput(e.target.value); setValid(true); setError('') }}
           style={{ flex: 1, padding: '10px 14px', borderRadius: 8, border: `1px solid ${valid ? '#4a6a3a' : '#e05a5a'}`, background: '#243018', color: '#e8f0d8', fontSize: 12, outline: 'none', fontFamily: 'inherit' }}
         />
         <button
-          onClick={() => { if (input.includes('@') && input.includes('.')) { onSubmit(input.trim()); setValid(true) } else setValid(false) }}
-          style={{ padding: '10px 18px', borderRadius: 8, border: 'none', background: '#7ec95a', color: '#1c2714', fontWeight: 700, fontSize: 12, cursor: 'pointer', whiteSpace: 'nowrap', fontFamily: 'inherit' }}
-        >Send Free Report →</button>
+          onClick={handleSubmit}
+          disabled={sending}
+          style={{ padding: '10px 18px', borderRadius: 8, border: 'none', background: '#7ec95a', color: '#1c2714', fontWeight: 700, fontSize: 12, cursor: sending ? 'wait' : 'pointer', whiteSpace: 'nowrap', fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+        >{sending ? 'Sending...' : sent ? 'Sent!' : <>Send Free Report <ArrowRight size={12} /></>}</button>
       </div>
       {!valid && <div style={{ fontSize: 10, color: '#e05a5a', marginTop: 8 }}>Please enter a valid email address</div>}
-      <div style={{ fontSize: 9, color: '#4a6a3a', marginTop: 10 }}>No spam. Unsubscribe anytime.</div>
+      {error && <div style={{ fontSize: 10, color: '#d4a72c', marginTop: 8 }}>{error}</div>}
+      <div style={{ fontSize: 9, color: '#9abf88', marginTop: 10 }}>No spam. Unsubscribe anytime.</div>
     </div>
   )
+}
+
+function renderCell(val: string, color: string) {
+  if (val === '✓') return <Check size={12} style={{ color }} />
+  if (val === '✗') return <X size={12} style={{ color }} />
+  return <span style={{ color }}>{val || '—'}</span>
 }
 
 // ──────── ComparisonTable ────────
@@ -286,14 +377,14 @@ export function ComparisonTable() {
         <div style={{ padding: '8px 6px', fontWeight: 600, color: '#9cc06a', textAlign: 'center', borderBottom: '1px solid #243018', fontSize: 9 }}>Full</div>
         {COMPARE_ROWS.map(row => (
           <div key={row.feature} style={{ display: 'contents' }}>
-            <div style={{ padding: '7px 10px', color: row.paid && !row.free ? '#6a8a5a' : '#e8f0d8', borderBottom: '1px solid rgba(255,255,255,0.04)', fontSize: 10 }}>
+            <div style={{ padding: '7px 10px', color: row.paid && !row.free ? '#6a8a5a' : '#4a6a3a', borderBottom: '1px solid rgba(255,255,255,0.04)', fontSize: 10 }}>
               {row.feature}
             </div>
-            <div style={{ padding: '7px 6px', textAlign: 'center', borderBottom: '1px solid rgba(255,255,255,0.04)', color: row.free ? '#7ec95a' : '#4a6a3a', fontSize: 10 }}>
-              {row.free || '—'}
+            <div style={{ padding: '7px 6px', textAlign: 'center', borderBottom: '1px solid rgba(255,255,255,0.04)', color: row.free ? '#7ec95a' : '#4a6a3a', fontSize: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              {renderCell(row.free, '#7ec95a')}
             </div>
-            <div style={{ padding: '7px 6px', textAlign: 'center', borderBottom: '1px solid rgba(255,255,255,0.04)', color: '#9cc06a', fontSize: 10 }}>
-              {row.paid}
+            <div style={{ padding: '7px 6px', textAlign: 'center', borderBottom: '1px solid rgba(255,255,255,0.04)', color: '#9cc06a', fontSize: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              {renderCell(row.paid, '#9cc06a')}
             </div>
           </div>
         ))}
@@ -314,8 +405,8 @@ export function PricingModal({ onClose }: { onClose: () => void }) {
     <div style={{ position: 'fixed', inset: 0, zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)', padding: '1rem' }}
       onClick={onClose}>
       <div onClick={e => e.stopPropagation()} style={{ background: '#1c2714', borderRadius: 24, padding: '2.5rem 2rem', border: '1px solid rgba(255,255,255,0.1)', maxWidth: 420, width: '100%', textAlign: 'center', position: 'relative' }}>
-        <button onClick={onClose} style={{ position: 'absolute', top: 14, right: 18, background: 'none', border: 'none', color: '#4a6a3a', fontSize: 20, cursor: 'pointer', fontFamily: 'inherit' }}>✕</button>
-        <div style={{ fontSize: 32, marginBottom: 8 }}>🔓</div>
+        <button onClick={onClose} style={{ position: 'absolute', top: 14, right: 18, background: 'none', border: 'none', color: '#9abf88', cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><X size={20} /></button>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8, color: '#7ec95a' }}><Unlock size={32} /></div>
         <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.4rem', fontWeight: 900, color: '#e8f0d8', margin: '0 0 4px', letterSpacing: '-0.02em' }}>Unlock Your Full Edge</h3>
         <p style={{ fontSize: 12, color: '#6a8a5a', lineHeight: 1.6, marginBottom: 20, maxWidth: 320, margin: '0 auto 20px' }}>
           The desktop app gives you every dimension, every chart, and every insight — with auto-import from your broker.
@@ -323,17 +414,17 @@ export function PricingModal({ onClose }: { onClose: () => void }) {
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 4, marginBottom: 6 }}>
           <sup style={{ color: '#6a8a5a', fontSize: 14 }}>$</sup>
           <span style={{ fontSize: 44, fontWeight: 900, color: '#e8f0d8', fontFamily: "'Playfair Display', serif", letterSpacing: '-0.03em' }}>249</span>
-          <span style={{ fontSize: 12, color: '#4a6a3a' }}>/ lifetime</span>
+          <span style={{ fontSize: 12, color: '#9abf88' }}>/ lifetime</span>
         </div>
-        <div style={{ fontSize: 10, color: '#4a6a3a', marginBottom: 20 }}>One payment. Yours forever. All future updates included.</div>
+        <div style={{ fontSize: 10, color: '#9abf88', marginBottom: 20 }}>One payment. Yours forever. All future updates included.</div>
         <button
           onClick={() => { window.open('https://noyris.app', '_blank') }}
-          style={{ display: 'block', width: '100%', padding: '14px', borderRadius: 10, border: 'none', background: '#7ec95a', color: '#1c2714', fontWeight: 800, fontSize: 14, cursor: 'pointer', fontFamily: 'inherit', marginBottom: 12 }}
-        >Get NOYRIS for $249 →</button>
-        <button onClick={onClose} style={{ background: 'none', border: 'none', color: '#4a6a3a', fontSize: 11, cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'underline' }}>
+          style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, width: '100%', padding: '14px', borderRadius: 10, border: 'none', background: '#7ec95a', color: '#1c2714', fontWeight: 800, fontSize: 14, cursor: 'pointer', fontFamily: 'inherit', marginBottom: 12 }}
+        >Get NOYRIS for $249 <ArrowRight size={14} /></button>
+        <button onClick={onClose} style={{ background: 'none', border: 'none', color: '#9abf88', fontSize: 11, cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'underline' }}>
           Maybe later
         </button>
-        <div style={{ fontSize: 9, color: '#4a6a3a', marginTop: 10 }}>30-day money-back guarantee</div>
+        <div style={{ fontSize: 9, color: '#9abf88', marginTop: 10 }}>30-day money-back guarantee</div>
       </div>
     </div>
   )

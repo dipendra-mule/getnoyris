@@ -1,4 +1,5 @@
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
+import { ArrowRight } from "lucide-react";
 
 export default function FinalCTA() {
   const ref = useScrollAnimation()
@@ -14,7 +15,7 @@ export default function FinalCTA() {
         onClick={() => window.open('https://noyris.app', '_blank')}
         aria-label="Get NOYRIS for $249 lifetime"
       >
-        Get NOYRIS — $249 lifetime →
+        Get NOYRIS — $249 lifetime <ArrowRight size={14} />
       </button>
       <p style={{ marginTop: '1.5rem', fontSize: '0.8rem' }}>
         Desktop app · 100% offline · 30-day guarantee

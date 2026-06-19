@@ -86,6 +86,9 @@ export function StandardChartWidget({
 
   if (type === 'pie') {
     const pos = data.filter(d => d.value > 0)
+    if (!pos.length) {
+      return <div style={{ padding: 20, textAlign: 'center', fontSize: 12, color: '#888' }}>No positive data for pie chart</div>
+    }
     return (
       <ResponsiveContainer width="100%" height={height}>
         <PieChart>

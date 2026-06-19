@@ -1,3 +1,4 @@
+import { X, ArrowRight, Check } from 'lucide-react'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 
 const comparisons = [
@@ -30,18 +31,18 @@ export default function HundredTradesCtaSection() {
         }}>
           <div style={{ fontSize: '0.65rem', fontWeight: 700, color: '#e05a5a', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.8rem' }}>Without NOYRIS</div>
           {comparisons.map(c => (
-            <div key={c.without} style={{ fontSize: '0.82rem', color: '#888', lineHeight: 2, textAlign: 'left' }}>✗ {c.without}</div>
+            <div key={c.without} style={{ fontSize: '0.82rem', color: '#888', lineHeight: 2, textAlign: 'left' }}><X size={14} style={{ display: 'inline', marginRight: 4 }} /> {c.without}</div>
           ))}
         </div>
 
-        <div style={{ fontSize: '1.5rem', color: '#4a5c1e', fontWeight: 700 }}>→</div>
+        <div style={{ fontSize: '1.5rem', color: '#4a5c1e', fontWeight: 700 }}><ArrowRight size={14} /></div>
 
         <div style={{
           background: '#4a5c1e', borderRadius: 12, padding: '1.2rem 1.5rem',
         }}>
           <div style={{ fontSize: '0.65rem', fontWeight: 700, color: '#b8d888', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.8rem' }}>With NOYRIS</div>
           {comparisons.map(c => (
-            <div key={c.with} style={{ fontSize: '0.82rem', color: '#e8f0d8', lineHeight: 2, textAlign: 'left', fontWeight: 500 }}>✓ {c.with}</div>
+            <div key={c.with} style={{ fontSize: '0.82rem', color: '#e8f0d8', lineHeight: 2, textAlign: 'left', fontWeight: 500 }}><Check size={14} style={{ display: 'inline', marginRight: 4 }} /> {c.with}</div>
           ))}
         </div>
       </div>

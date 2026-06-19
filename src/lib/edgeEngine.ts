@@ -42,7 +42,7 @@ export interface EdgeAnalysisResult {
 }
 
 export interface MatrixCell {
-  row: string; col: string; value: number; count: number; winRate: number; profitFactor: number
+  row: string; col: string; value: number; count: number; winRate: number; profitFactor: number; totalR: number
 }
 
 export type MatrixMetric = 'expectancy' | 'winRate' | 'profitFactor'
@@ -57,7 +57,8 @@ export interface Verdict {
 // ── Helpers ──────────────────────────────────────────────────────────────────────
 
 function getR(t: Trade): number {
-  return t.resultR !== 0 ? t.resultR : (t.pnl ?? 0)
+  if (t.resultR !== undefined && !isNaN(t.resultR)) return t.resultR
+  return t.pnl ?? 0
 }
 
 function mean(xs: number[]): number {
@@ -379,7 +380,7 @@ export function buildGenericMatrix(
     for (const c of cols) {
       const subset = trades.filter(t => getDimValue(t, rowKey) === r && getDimValue(t, colKey) === c)
       if (subset.length === 0) {
-        result.push({ row: r, col: c, value: 0, count: 0, winRate: 0, profitFactor: 0 })
+        result.push({ row: r, col: c, value: 0, count: 0, winRate: 0, profitFactor: 0, totalR: 0 })
         continue
       }
       const rs = subset.map(getR)
@@ -402,7 +403,8 @@ export function buildGenericMatrix(
       const grossWins = wins.reduce((s, t) => s + getR(t), 0)
       const grossLosses = Math.abs(losses.reduce((s, t) => s + getR(t), 0))
       const profitFactor = grossLosses === 0 ? (grossWins > 0 ? 99 : 0) : grossWins / grossLosses
-      result.push({ row: r, col: c, value: +value.toFixed(3), count: subset.length, winRate: +winRate.toFixed(1), profitFactor: +profitFactor.toFixed(2) })
+      const totalR = rs.reduce((a, b) => a + b, 0)
+      result.push({ row: r, col: c, value: +value.toFixed(3), count: subset.length, winRate: +winRate.toFixed(1), profitFactor: +profitFactor.toFixed(2), totalR: +totalR.toFixed(2) })
     }
   }
   return result
@@ -411,10 +413,10 @@ export function buildGenericMatrix(
 // ── Verdict ───────────────────────────────────────────────────────────────────────
 
 export function classifyEdge(group: { expectancy: number; count: number }): Verdict {
-  if (group.count < 3) return { label: 'no-data', emoji: '·', color: '#6b7280', reason: 'Insufficient data' }
-  if (group.expectancy > 0 && group.count >= 8) return { label: 'strong', emoji: '✓', color: '#22c55e', reason: 'Positive expectancy with solid sample' }
-  if (group.expectancy > 0 && group.count < 8) return { label: 'thin', emoji: '~', color: '#eab308', reason: 'Positive but needs more trades' }
-  return { label: 'weak', emoji: '✗', color: '#ef4444', reason: 'Negative expectancy' }
+  if (group.count < 3) return { label: 'no-data', emoji: '', color: '#6b7280', reason: 'Insufficient data' }
+  if (group.expectancy > 0 && group.count >= 8) return { label: 'strong', emoji: '', color: '#22c55e', reason: 'Positive expectancy with solid sample' }
+  if (group.expectancy > 0 && group.count < 8) return { label: 'thin', emoji: '', color: '#eab308', reason: 'Positive but needs more trades' }
+  return { label: 'weak', emoji: '', color: '#ef4444', reason: 'Negative expectancy' }
 }
 
 // ── Report Insights (conversion funnel) ─────────────────────────────────────────

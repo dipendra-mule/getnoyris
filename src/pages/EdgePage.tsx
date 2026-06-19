@@ -74,12 +74,12 @@ export default function EdgePage() {
     const cols = [...new Set(cells.map(c => c.col))]
     if (rows.length === 0 || cols.length === 0) return null
     const maxAbs = Math.max(...cells.map(c => Math.abs(c.value - 50)), 1)
-    return { rows, cols, cells: cells.map(c => ({ row: c.row, col: c.col, value: c.winRate - 50, count: c.count, winRate: c.winRate, totalR: 0 })), maxAbs }
+    return { rows, cols, cells: cells.map(c => ({ row: c.row, col: c.col, value: c.winRate - 50, count: c.count, winRate: c.winRate, totalR: c.totalR })), maxAbs }
   }, [result, trades])
 
   function handleFile(file: File) {
     if (!file.name.match(/\.(csv|tsv|json)$/i)) {
-      setError('Please select a CSV or TSV file'); setPhase('error'); return
+      setError('Please select a CSV, TSV, or JSON file'); setPhase('error'); return
     }
     setFileName(file.name)
     const reader = new FileReader()
@@ -128,7 +128,7 @@ export default function EdgePage() {
       setResult(analysis)
       setFileName(label)
       setPhase('results')
-      try { localStorage.setItem('edge_results', JSON.stringify({ trades: withIds, result: analysis, fileName: label, detection: null })) } catch {}
+      try { localStorage.setItem('edge_results', JSON.stringify({ trades: withIds, result: analysis, fileName: label })) } catch {}
     } catch (e: any) {
       setError(e.message || 'Analysis failed'); setPhase('error')
     }
@@ -136,6 +136,12 @@ export default function EdgePage() {
 
   function runAnalysis() {
     if (!detection || !parsedRows.length) return
+    const required = ['datetime', 'symbol', 'pnl']
+    const missing = required.filter(k => !colMap[k])
+    if (missing.length) {
+      setError('Please map all required fields: ' + missing.map(k => OUR_FIELDS.find(f => f.key === k)?.label || k).join(', '))
+      setPhase('error'); return
+    }
     try {
       const mapped = convertRowsToTradesWithMapping(parsedRows, colMap, detection)
       if (mapped.length < 3) throw new Error('Need at least 3 trades with valid P&L data')

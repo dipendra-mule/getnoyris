@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { Circle } from 'lucide-react'
 
 const sessions = ['Asia', 'London', 'NY AM', 'Pacific']
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
@@ -112,8 +113,8 @@ export function SessionDayHeatmapChart({ compact = false, height }: { compact?: 
         ))}
       </div>
       <div style={{ marginTop: 6, display: 'flex', gap: 12, fontSize: fs(9, 7), color: mg, fontFamily: 'monospace', justifyContent: 'flex-end' }}>
-        <span style={{ color: loss }}>● Loss</span>
-        <span style={{ color: profit }}>● Profit</span>
+        <span style={{ color: loss, display: 'inline-flex', alignItems: 'center', gap: 4 }}><Circle size={8} fill="currentColor" /> Loss</span>
+        <span style={{ color: profit, display: 'inline-flex', alignItems: 'center', gap: 4 }}><Circle size={8} fill="currentColor" /> Profit</span>
         <span>intensity = magnitude</span>
       </div>
     </div>

@@ -1,10 +1,11 @@
+import { FileText, ClipboardList, Image, Save } from 'lucide-react'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 
 const exportOptions = [
-  { format: 'CSV Export', desc: 'All trades with custom fields, formulas resolved', icon: '📄' },
-  { format: 'PDF Report', desc: 'Professional performance report with charts', icon: '📋' },
-  { format: 'Chart Screenshot', desc: 'Export any chart as PNG/SVG', icon: '🖼️' },
-  { format: 'Data Snapshot', desc: 'JSON export for backup or external analysis', icon: '💾' },
+  { format: 'CSV Export', desc: 'All trades with custom fields, formulas resolved', icon: <FileText size={18} /> },
+  { format: 'PDF Report', desc: 'Professional performance report with charts', icon: <ClipboardList size={18} /> },
+  { format: 'Chart Screenshot', desc: 'Export any chart as PNG/SVG', icon: <Image size={18} /> },
+  { format: 'Data Snapshot', desc: 'JSON export for backup or external analysis', icon: <Save size={18} /> },
 ]
 
 export default function ExportSection() {
@@ -51,15 +52,15 @@ export default function ExportSection() {
           </p>
           <div className="feature-pts">
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">CSV export with all custom fields and formula values resolved</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">PDF performance reports ready for review sessions</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">PNG/SVG chart exports for presentations and social</span>
             </div>
           </div>

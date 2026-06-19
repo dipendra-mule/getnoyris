@@ -1,3 +1,5 @@
+import { Star } from "lucide-react";
+
 export default function TrustBar() {
   return (
     <div className="trust-bar">
@@ -6,7 +8,7 @@ export default function TrustBar() {
       </span>
       <span className="trust-dot" />
       <span className="trust-stat">
-        <strong>4.8★</strong> rating
+        <strong>4.8<Star size={14} /></strong> rating
       </span>
       <span className="trust-dot" />
       <span className="trust-stat">

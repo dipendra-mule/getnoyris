@@ -8,8 +8,8 @@ import HiddenMoneyLeaks from './components/HiddenMoneyLeaks'
 import AnalyticsVisualization from './components/AnalyticsVisualization'
 import ChartsCollage from './components/ChartsCollage'
 import CsvVsNoyrisSection from './components/CsvVsNoyrisSection'
+import GovernorSection from './components/GovernorSection'
 import CompetitorComparison from './components/CompetitorComparison'
-import MoneyStatementSection from './components/MoneyStatementSection'
 import Testimonials from './components/Testimonials'
 import PricingSection from './components/PricingSection'
 import FinalCTA from './components/FinalCTA'
@@ -43,6 +43,8 @@ function Home() {
       <div className="divider" />
       <CsvVsNoyrisSection />
       <div className="divider" />
+      <GovernorSection />
+      <div className="divider" />
       <EdgeDiscoveryTeaser />
       <div className="divider" />
       <HiddenMoneyLeaks />
@@ -52,8 +54,6 @@ function Home() {
       <ChartsCollage />
       <div className="divider" />
       <CompetitorComparison />
-      <div className="divider" />
-      <MoneyStatementSection />
       <div className="divider" />
       <Testimonials />
       <div className="divider" />

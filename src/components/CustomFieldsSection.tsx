@@ -1,10 +1,11 @@
+import { Check } from 'lucide-react'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 
 const fieldTypes = [
   { type: 'Number', example: 'Commission Paid', icon: '#' },
   { type: 'Text', example: 'Market Notes', icon: 'T' },
-  { type: 'Boolean', example: 'News Present?', icon: '✓' },
-  { type: 'Select', example: 'Market Regime', icon: '▦' },
+  { type: 'Boolean', example: 'News Present?', icon: <Check size={12} /> },
+  { type: 'Select', example: 'Market Regime', icon: <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="1" y="1" width="10" height="10" rx="1"/></svg> },
 ]
 
 export default function CustomFieldsSection() {
@@ -54,15 +55,15 @@ export default function CustomFieldsSection() {
           </p>
           <div className="feature-pts">
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">4 field types: Number, Text, Boolean, Select</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Custom fields appear inline in the trade entry form</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Use them in charts, formulas, edge discovery, and filters</span>
             </div>
           </div>

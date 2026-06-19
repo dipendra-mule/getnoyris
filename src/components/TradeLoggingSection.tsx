@@ -52,27 +52,27 @@ export default function TradeLoggingSection() {
           </p>
           <div className="feature-pts">
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Auto-calculates P&L and R multiples in real time</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Strategy-specific checklists ensure you don't skip steps</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Custom fields render inline in the matching phase</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Pre and post-trade emotion tracking builds self-awareness</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">High-risk & position size alerts fire during entry before you confirm the trade</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Trading plan generation from logged data — see what to trade and what to avoid</span>
             </div>
           </div>

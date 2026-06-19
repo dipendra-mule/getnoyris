@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 interface DocSection {
   id: string
   title: string
-  icon: string
+  icon: React.ReactNode
   subsections: { heading: string; body: string; bullets?: string[] }[]
 }
 
@@ -15,7 +15,7 @@ interface FAQItem {
 interface FAQSection {
   id: string
   title: string
-  icon: string
+  icon: React.ReactNode
   faq: true
   items: FAQItem[]
 }
@@ -26,7 +26,7 @@ const sections: Section[] = [
   {
     id: 'installation',
     title: 'Installation & Setup',
-    icon: '→',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>,
     subsections: [
       {
         heading: 'Download & Install',
@@ -60,7 +60,7 @@ const sections: Section[] = [
   {
     id: 'trade-entry',
     title: 'Trade Entry',
-    icon: '✦',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15 9 22 9 16 14 18 22 12 18 6 22 8 14 2 9 9 9"/></svg>,
     subsections: [
       {
         heading: 'Phase 1 — Setup Plan',
@@ -107,7 +107,7 @@ const sections: Section[] = [
   {
     id: 'dashboard',
     title: 'Dashboard & Charts',
-    icon: '■',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>,
     subsections: [
       {
         heading: 'KPI Cards',
@@ -154,7 +154,7 @@ const sections: Section[] = [
   {
     id: 'edge-discovery',
     title: 'Edge Discovery',
-    icon: '◇',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 22 12 12 22 2 12"/></svg>,
     subsections: [
       {
         heading: 'How It Works',
@@ -198,7 +198,7 @@ const sections: Section[] = [
   {
     id: 'cross-analysis',
     title: 'Cross Analysis',
-    icon: '⇄',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m16 3 5 5-5 5"/><path d="M4 8h17"/><path d="m8 21-5-5 5-5"/><path d="M20 16H3"/></svg>,
     subsections: [
       {
         heading: 'Dimension Pairs',
@@ -226,7 +226,7 @@ const sections: Section[] = [
   {
     id: 'data-lab',
     title: 'Data Lab & Custom Fields',
-    icon: '△',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 22 22 2 22"/></svg>,
     subsections: [
       {
         heading: 'Field Types',
@@ -254,7 +254,7 @@ const sections: Section[] = [
   {
     id: 'formula-engine',
     title: 'Formula Engine',
-    icon: '⚙',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>,
     subsections: [
       {
         heading: 'Syntax & Operators',
@@ -298,7 +298,7 @@ const sections: Section[] = [
   {
     id: 'csv-import',
     title: 'CSV Import',
-    icon: '▽',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="2 2 22 2 12 22"/></svg>,
     subsections: [
       {
         heading: 'Supported Brokers',
@@ -338,7 +338,7 @@ const sections: Section[] = [
   {
     id: 'multi-journal',
     title: 'Multi-Journal System',
-    icon: '□',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>,
     subsections: [
       {
         heading: 'Creating Journals',
@@ -363,7 +363,7 @@ const sections: Section[] = [
   {
     id: 'themes',
     title: 'Themes & Customization',
-    icon: '○',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/></svg>,
     subsections: [
       {
         heading: 'Theme Categories',
@@ -399,7 +399,7 @@ const sections: Section[] = [
   {
     id: 'export',
     title: 'Export & Reporting',
-    icon: '⬇',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>,
     subsections: [
       {
         heading: 'Export Formats',
@@ -425,7 +425,7 @@ const sections: Section[] = [
   {
     id: 'shortcuts',
     title: 'Keyboard Shortcuts',
-    icon: '⌨',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M8 16h8"/></svg>,
     subsections: [
       {
         heading: 'Global Shortcuts',
@@ -464,7 +464,7 @@ const sections: Section[] = [
   {
     id: 'settings',
     title: 'Settings & Configuration',
-    icon: '☰',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>,
     subsections: [
       {
         heading: 'Account Settings',
@@ -503,7 +503,7 @@ const sections: Section[] = [
   {
     id: 'faq',
     title: 'FAQ',
-    icon: '?',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>,
     faq: true,
     items: [
       {
@@ -559,7 +559,7 @@ const sections: Section[] = [
   {
     id: 'troubleshooting',
     title: 'Troubleshooting',
-    icon: '!',
+    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>,
     subsections: [
       {
         heading: 'Import Errors',
@@ -676,7 +676,7 @@ export default function Docs() {
                 color: activeSection === s.id ? '#1a1a18' : '#666',
                 fontWeight: activeSection === s.id ? 600 : 400,
                 padding: '0.5rem 1.25rem', fontSize: '0.82rem',
-                cursor: 'pointer', fontFamily: "'Inter', sans-serif",
+                cursor: 'pointer', fontFamily: "'DM Sans', sans-serif",
                 transition: 'all 0.15s',
                 borderLeft: activeSection === s.id ? '3px solid #4a5c1e' : '3px solid transparent',
               }}
@@ -708,7 +708,7 @@ export default function Docs() {
                   width: 36, height: 36, borderRadius: 10,
                   background: '#4a5c1e', color: '#f5f2eb',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '0.9rem', flexShrink: 0,
+                  flexShrink: 0,
                 }}>
                   {section.icon}
                 </span>

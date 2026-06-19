@@ -1,18 +1,19 @@
+import { Lock, Zap, Wrench } from 'lucide-react'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 
 const reasons = [
   {
-    icon: '🔒',
+    icon: <Lock size={18} />,
     title: '100% Offline & Private',
     desc: 'All your trade data stays on your machine. No cloud, no uploads, no subscription. Your journal is yours alone.',
   },
   {
-    icon: '⚡',
+    icon: <Zap size={18} />,
     title: 'Desktop-Class Performance',
     desc: 'Native Electron app with full file system access, native CSV dialogs, keyboard shortcuts, and zero latency — even with 10,000+ trades.',
   },
   {
-    icon: '🛠️',
+    icon: <Wrench size={18} />,
     title: 'Yours Forever',
     desc: 'One payment, lifetime license. No monthly fees, no price hikes, no feature gates. Every update included, forever.',
   },

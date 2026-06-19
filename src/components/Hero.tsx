@@ -1,3 +1,4 @@
+import { Check, X, Diamond, ArrowRight } from 'lucide-react'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { SessionDayHeatmapChart } from './charts'
 import { ACCENT } from '../theme'
@@ -7,6 +8,7 @@ export default function Hero() {
 
   return (
     <div className="hero max-w-2xl fade-in" id="hero" ref={ref} role="region" aria-label="Hero">
+      <div className="hero-noise" />
       <div className="hero-left">
         <div className="hero-tag">Edge Discovery and Analytics App</div>
         <h1 className="hero-title">
@@ -16,10 +18,10 @@ export default function Hero() {
           Your trades contain the answer. NOYRIS finds it.
         </p>
         <div className="hero-benefits">
-          <div className="hero-benefit">✓ What setups make you <strong>money</strong></div>
-          <div className="hero-benefit">✓ What conditions <strong>destroy</strong> your performance</div>
-          <div className="hero-benefit">✓ Which strategies deserve <strong>more capital</strong></div>
-          <div className="hero-benefit">✓ Which habits are silently <strong>costing you profits</strong></div>
+          <div className="hero-benefit"><Check size={14} /> What setups make you <strong>money</strong></div>
+          <div className="hero-benefit"><Check size={14} /> What conditions <strong>destroy</strong> your performance</div>
+          <div className="hero-benefit"><Check size={14} /> Which strategies deserve <strong>more capital</strong></div>
+          <div className="hero-benefit"><Check size={14} /> Which habits are silently <strong>costing you profits</strong></div>
         </div>
         <p className="hero-tagline">No spreadsheets. No coding. No cloud subscriptions.</p>
         <p className="hero-tagline" style={{ fontWeight: 600, color: ACCENT }}>Just data-driven answers from your own trades.</p>
@@ -28,7 +30,7 @@ export default function Hero() {
             Get NOYRIS — $249
           </button>
           <button className="cta-big" onClick={() => document.getElementById('features-dashboard')?.scrollIntoView({ behavior: 'smooth' })} aria-label="Explore features">
-            Explore features →
+            Explore features <ArrowRight size={14} />
           </button>
         </div>
       </div>
@@ -37,7 +39,7 @@ export default function Hero() {
         <div className="hero-card-stack">
           <div className="h-card h-card-1">
             <div className="ec-header">
-              <span className="ec-icon profit">◆</span>
+              <span className="ec-icon profit"><Diamond size={14} /></span>
               <div>
                 <div className="ec-ttl">YOUR BEST EDGE</div>
                 <div className="ec-sub">The combination making you the most money</div>
@@ -71,7 +73,7 @@ export default function Hero() {
 
           <div className="h-card h-card-2">
             <div className="ec-header">
-              <span className="ec-icon loss">✕</span>
+              <span className="ec-icon loss"><X size={14} /></span>
               <div>
                 <div className="ec-ttl loss">YOUR WORST DRAG</div>
                 <div className="ec-sub">The setup costing you the most</div>

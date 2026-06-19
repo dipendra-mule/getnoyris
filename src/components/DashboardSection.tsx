@@ -49,7 +49,7 @@ export default function DashboardSection() {
           </p>
           <div className="feature-pts" style={{ marginTop: '0.5rem' }}>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Custom chart builder: 10+ chart types with any custom field as metric or filter</span>
             </div>
           </div>

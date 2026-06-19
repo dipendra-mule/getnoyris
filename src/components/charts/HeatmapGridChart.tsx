@@ -1,4 +1,5 @@
 import React from "react";
+import { Circle } from "lucide-react";
 
 interface CellData {
   row: string;
@@ -141,8 +142,8 @@ export function HeatmapGridChart({ data, valueLabel = "P&L", fullscreen = false 
         </div>
       </div>
       <div style={{ marginTop: 6, display: "flex", gap: 12, fontSize: 9 * fs, color: MUTED, fontFamily: "monospace", justifyContent: "flex-end" }}>
-        <span style={{ color: LOSS }}>● Loss</span>
-        <span style={{ color: PROFIT }}>● Profit</span>
+        <span style={{ color: LOSS, display: "inline-flex", alignItems: "center", gap: 4 }}><Circle size={8} fill="currentColor" /> Loss</span>
+        <span style={{ color: PROFIT, display: "inline-flex", alignItems: "center", gap: 4 }}><Circle size={8} fill="currentColor" /> Profit</span>
         <span>intensity = magnitude</span>
       </div>
     </div>

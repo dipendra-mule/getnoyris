@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react'
 import { useState } from 'react'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 
@@ -73,7 +74,7 @@ export default function CrossAnalyzeSection() {
                     <span className="md-td-m">{d.trades}</span>
                     <span className="md-td-m">
                       <span className={`md-signal md-signal-${d.signal}`}>
-                        {d.signal === 'proven' ? '✓' : '✗'}
+                        {d.signal === 'proven' ? <Check size={14} /> : <X size={14} />}
                       </span>
                     </span>
                   </div>
@@ -90,23 +91,23 @@ export default function CrossAnalyzeSection() {
           </p>
           <div className="feature-pts">
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Any parameter heatmap — pick any two dimensions from strategy, session, day, pair, custom fields</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Heatmap chart builder: see win rate, R, or trade count as a color-coded grid</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Does Strategy A work better in London or New York?</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Are my shorts outperforming longs?</span>
             </div>
             <div className="feature-pt">
-              <span className="feature-pt-icon">✦</span>
+              <span className="feature-pt-icon"><svg width="6" height="6" viewBox="0 0 6 6" fill="#7ec95a"><circle cx="3" cy="3" r="3"/></svg></span>
               <span className="feature-pt-text">Which setup quality rating actually matters?</span>
             </div>
           </div>

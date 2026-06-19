@@ -329,6 +329,38 @@ export function normaliseDirection(
 export function normaliseDate(raw: string, format?: string): string {
   if (!raw) return ''
 
+  if (format) {
+    const cleaned = raw.trim()
+    if (format.includes('YYYY.MM.DD')) {
+      const m = cleaned.match(/^(\d{4})\.(\d{2})\.(\d{2})/)
+      if (m) return `${m[1]}-${m[2]}-${m[3]}`
+    }
+    if (format.includes('YYYY-MM-DD')) {
+      const m = cleaned.match(/^(\d{4})-(\d{2})-(\d{2})/)
+      if (m) return `${m[1]}-${m[2]}-${m[3]}`
+    }
+    if (format.includes('MM/DD/YYYY')) {
+      const m = cleaned.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/)
+      if (m) return `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`
+    }
+    if (format.includes('M/D/YYYY')) {
+      const m = cleaned.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/)
+      if (m) return `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`
+    }
+    if (format === 'YYYYMMDD') {
+      const m = cleaned.match(/^(\d{4})(\d{2})(\d{2})/)
+      if (m) return `${m[1]}-${m[2]}-${m[3]}`
+    }
+    if (format.includes('DD.MM.YYYY') || format.includes('dd.mm.yyyy')) {
+      const m = cleaned.match(/^(\d{2})\.(\d{2})\.(\d{4})/)
+      if (m) return `${m[3]}-${m[2]}-${m[1]}`
+    }
+    if (format.includes('DD-MM-YYYY')) {
+      const m = cleaned.match(/^(\d{1,2})-(\d{1,2})-(\d{4})/)
+      if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`
+    }
+  }
+
   if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.split('T')[0].split(' ')[0]
   if (/^\d{4}\.\d{2}\.\d{2}/.test(raw)) return raw.slice(0, 10).replace(/\./g, '-')
   if (/^\d{1,2}\/\d{1,2}\/\d{4}/.test(raw)) {

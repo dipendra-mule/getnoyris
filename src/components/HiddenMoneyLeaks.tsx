@@ -1,21 +1,22 @@
+import { DollarSign, TrendingDown } from 'lucide-react'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { DARK_TXT, DARK_ACCENT2, DARK_STAT } from '../theme'
 
 const leaks = [
   {
-    icon: '💸',
+    icon: <DollarSign size={22} />,
     title: 'The Commission Drain',
     stat: '47% of your trades are on <40% WR setups',
     desc: "You're paying $34 per trade to lose money on setups you shouldn't be trading.",
   },
   {
-    icon: '🕳️',
+    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><line x1="4" y1="4" x2="20" y2="20"/></svg>,
     title: 'The Session Blindspot',
     stat: 'NY breakouts: 41% WR · London trend: 78% WR',
     desc: 'You trade your worst setup 3x more often than your best one. And you never noticed.',
   },
   {
-    icon: '📉',
+    icon: <TrendingDown size={22} />,
     title: 'The Exit Leak',
     stat: 'Avg winner: +0.8R · Avg loser: -1.2R',
     desc: "You cut winners short 60% of the time. That's 2.1R of potential profit lost per trade.",

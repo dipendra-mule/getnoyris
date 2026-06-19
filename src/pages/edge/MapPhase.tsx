@@ -1,6 +1,7 @@
 import type { BrokerDetectResult } from '../../lib/brokerDetect'
 import { OUR_FIELDS } from '../../lib/csvParser'
 import { BrokerBadge } from './EdgeShared'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 export default function MapPhase({
   detection, headers, parsedRows, colMap, setColMap, onBack, onRun,
@@ -56,9 +57,9 @@ export default function MapPhase({
         </div>
       </div>
       <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 20 }}>
-        <button className="btn-ghost" onClick={onBack}>← Back</button>
-        <button className="btn-solid" onClick={onRun} style={{ fontSize: 13, padding: '0.6rem 2rem' }}>
-          Generate My Report →
+        <button className="btn-ghost" onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><ArrowLeft size={14} /> Back</button>
+        <button className="btn-solid" onClick={onRun} style={{ fontSize: 13, padding: '0.6rem 2rem', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          Generate My Report <ArrowRight size={14} />
         </button>
       </div>
     </div>

@@ -57,3 +57,9 @@ Your worry #3 (you wouldn't buy after seeing it) — the new comparison strip in
 **Remove:** any side-by-side "free PDF vs. paid unlock" choice — replace with strict sequence (Tier1 → email → Tier2 → buy), single CTA per screen.
 
 Want me to draft the actual copy and component layout for Tier 1 next, since that's the new centerpiece, or do you want to sanity check this sequencing against your funnel data/instincts first?
+
+
+
+1 add trade save cache,
+2. tradinview embedded view
+3. check field transform
