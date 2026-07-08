@@ -1,5 +1,5 @@
 import React from "react";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer, Cell, ReferenceLine } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Cell, ReferenceLine } from "recharts";
 import type { WaterfallDataPoint } from "../../types/charts";
 
 const GRID = "rgba(0,0,0,0.1)";
@@ -27,19 +27,6 @@ export function WaterfallChart({ data }: { data: WaterfallDataPoint[] }) {
         <XAxis dataKey="label" tick={TICK} tickLine={false} interval={0} angle={-20} textAnchor="end" height={50} />
         <YAxis tick={TICK} tickLine={false} width={56} />
         <ReferenceLine y={0} stroke={GRID} />
-        <Tooltip
-          contentStyle={{
-            background: "#f0ece4",
-            border: "1px solid rgba(0,0,0,0.1)",
-            borderRadius: "8px",
-            fontSize: 12,
-            color: "#1a1a18",
-          }}
-          formatter={(v: any, _name: any, props: any) => {
-            const val = props.payload.isTotal ? props.payload.value : props.payload.displayValue;
-            return [`${val >= 0 ? "+" : ""}${Number(val).toFixed(2)}`, props.payload.isTotal ? "Total" : "Contribution"];
-          }}
-        />
         <Bar dataKey="base" stackId="a" fill="transparent" />
         <Bar dataKey="displayValue" stackId="a" radius={[3, 3, 0, 0]}>
           {chartData.map((d, i) => (

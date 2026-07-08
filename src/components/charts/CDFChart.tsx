@@ -1,5 +1,5 @@
 import React from "react";
-import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer, ReferenceLine } from "recharts";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, ReferenceLine } from "recharts";
 import type { CDFDataPoint } from "../../types/charts";
 
 const GRID = "rgba(0,0,0,0.1)";
@@ -34,16 +34,6 @@ export function CDFChart({ data }: { data: CDFDataPoint[] }) {
           />
           <YAxis tick={TICK} tickLine={false} width={56} />
           <ReferenceLine x={50} stroke={GRID} strokeDasharray="3 3" />
-          <Tooltip
-            contentStyle={{
-              background: "#f0ece4",
-              border: "1px solid rgba(0,0,0,0.1)",
-              borderRadius: "8px",
-              fontSize: 12,
-              color: "#1a1a18",
-            }}
-            formatter={(v: any) => [Number(v).toFixed(2), "R"]}
-          />
           {series.map(s => (
             <Line key={s.group} data={s.data} type="monotone" dataKey="value" stroke={s.color} strokeWidth={1.5} dot={false} name={s.group} />
           ))}
@@ -67,16 +57,6 @@ export function CDFChart({ data }: { data: CDFDataPoint[] }) {
         />
         <YAxis tick={TICK} tickLine={false} width={56} />
         <ReferenceLine x={50} stroke={GRID} strokeDasharray="3 3" />
-        <Tooltip
-          contentStyle={{
-            background: "#f0ece4",
-            border: "1px solid rgba(0,0,0,0.1)",
-            borderRadius: "8px",
-            fontSize: 12,
-            color: "#1a1a18",
-          }}
-          formatter={(v: any) => [Number(v).toFixed(2), "R"]}
-        />
         <Line type="monotone" dataKey="value" stroke="#3b82f6" strokeWidth={2} dot={false} />
       </LineChart>
     </ResponsiveContainer>

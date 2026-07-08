@@ -1,64 +1,65 @@
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
-import { ACCENT, LOSS, PROFIT, WARN, CARD, BORDER, DARK_BG, DARK_CARD, DARK_TXT, DARK_MUTED, DARK_ACCENT, DARK_STAT } from '../theme'
+import { useThemeColors } from '../theme'
 
 export default function GovernorSection() {
   const ref = useScrollAnimation()
+  const C = useThemeColors()
 
   const statusCards = [
-    { label: 'Losing Streak', value: '3', sub: 'Reduce 25%', color: WARN },
-    { label: 'Drawdown', value: '-4.2%', sub: '-$420', color: WARN },
-    { label: 'Today', value: '+$186', sub: '4 trades · 75% WR', color: PROFIT },
-    { label: 'Circuit Breakers', value: '0 Tripped', sub: 'All clear', color: PROFIT },
+    { label: 'Losing Streak', value: '3', sub: 'Reduce 25%', color: C.WARN },
+    { label: 'Drawdown', value: '-4.2%', sub: '-$420', color: C.WARN },
+    { label: 'Today', value: '+$186', sub: '4 trades · 75% WR', color: C.PROFIT },
+    { label: 'Circuit Breakers', value: '0 Tripped', sub: 'All clear', color: C.PROFIT },
   ]
 
   return (
-    <section className="feature-section fade-in" id="governor" ref={ref}>
+    <section className="feature-section fade-in" id="governor" ref={ref} aria-label="Trade Governor">
       <div className="feature-inner">
         <div className="feature-visual">
           <div style={{
-            background: DARK_BG, borderRadius: 16, padding: '1rem',
+            background: C.DARK_BG, borderRadius: 16, padding: '1rem',
             maxWidth: 420, width: '100%',
           }}>
-            <div style={{ display: 'flex', gap: 6, marginBottom: 10 }}>
-              <span style={{ width: 7, height: 7, borderRadius: '50%', display: 'inline-block', background: LOSS }} />
-              <span style={{ width: 7, height: 7, borderRadius: '50%', display: 'inline-block', background: WARN }} />
-              <span style={{ width: 7, height: 7, borderRadius: '50%', display: 'inline-block', background: PROFIT }} />
-              <span style={{ fontSize: '0.5rem', color: DARK_MUTED, marginLeft: 4, fontWeight: 500 }}>Risk Governor · Trade Blocked</span>
+            <div style={{ display: 'flex', gap: '0.375rem', marginBottom: '0.625rem' }}>
+              <span style={{ width: 7, height: 7, borderRadius: '50%', display: 'inline-block', background: C.LOSS }} />
+              <span style={{ width: 7, height: 7, borderRadius: '50%', display: 'inline-block', background: C.WARN }} />
+              <span style={{ width: 7, height: 7, borderRadius: '50%', display: 'inline-block', background: C.PROFIT }} />
+              <span style={{ fontSize: '0.72rem', color: C.DARK_MUTED, marginLeft: '0.25rem', fontWeight: 500 }}>Risk Governor · Challenge Rules Active</span>
             </div>
-            <div style={{ background: DARK_CARD, borderRadius: 10, padding: '1rem', marginBottom: 10, borderLeft: `3px solid ${LOSS}` }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={LOSS} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <div style={{ background: C.DARK_CARD, borderRadius: '0.625rem', padding: '1rem', marginBottom: '0.625rem', borderLeft: `3px solid ${C.LOSS}` }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.625rem' }}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={C.LOSS} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
                   <line x1="12" y1="9" x2="12" y2="13" />
                   <line x1="12" y1="17" x2="12.01" y2="17" />
                 </svg>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: LOSS }}>Trade Blocked by Governor</span>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: C.LOSS }}>Trade Blocked by Governor</span>
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 10 }}>
-                <span style={{ background: `${LOSS}20`, color: LOSS, padding: '3px 10px', borderRadius: 5, fontSize: '0.75rem', fontWeight: 700 }}>GBPJPY</span>
-                <span style={{ background: `${LOSS}20`, color: LOSS, padding: '3px 10px', borderRadius: 5, fontSize: '0.75rem', fontWeight: 700 }}>Short</span>
-                <span style={{ background: `${LOSS}20`, color: LOSS, padding: '3px 10px', borderRadius: 5, fontSize: '0.75rem', fontWeight: 700 }}>NY AM</span>
-                <span style={{ background: `${LOSS}20`, color: LOSS, padding: '3px 10px', borderRadius: 5, fontSize: '0.75rem', fontWeight: 700 }}>Scalp</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginBottom: '0.625rem' }}>
+                <span style={{ background: `${C.LOSS}20`, color: C.LOSS, padding: '0.2rem 0.625rem', borderRadius: '0.375rem', fontSize: '0.75rem', fontWeight: 700 }}>GBPJPY</span>
+                <span style={{ background: `${C.LOSS}20`, color: C.LOSS, padding: '0.2rem 0.625rem', borderRadius: '0.375rem', fontSize: '0.75rem', fontWeight: 700 }}>Short</span>
+                <span style={{ background: `${C.LOSS}20`, color: C.LOSS, padding: '0.2rem 0.625rem', borderRadius: '0.375rem', fontSize: '0.75rem', fontWeight: 700 }}>NY AM</span>
+                <span style={{ background: `${C.LOSS}20`, color: C.LOSS, padding: '0.2rem 0.625rem', borderRadius: '0.375rem', fontSize: '0.75rem', fontWeight: 700 }}>Scalp</span>
               </div>
-              <div style={{ fontSize: '0.65rem', color: DARK_STAT, lineHeight: 1.6, marginBottom: 10 }}>
+              <div style={{ fontSize: '0.65rem', color: C.DARK_STAT, lineHeight: 1.6, marginBottom: '0.625rem' }}>
                 This setup matches a known losing pattern. It has cost you{' '}
-                <strong style={{ color: LOSS }}>$2,340</strong> over 23 trades.
+                <strong style={{ color: C.LOSS }}>$2,340</strong> over 23 trades.
               </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <div style={{ flex: 1, padding: '8px 12px', borderRadius: 6, border: `1px solid ${DARK_MUTED}33`, fontSize: '0.6rem', color: DARK_MUTED, textAlign: 'center', cursor: 'pointer' }}>
+              <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <div style={{ flex: 1, padding: '0.5rem 0.75rem', borderRadius: '0.375rem', border: `1px solid ${C.DARK_MUTED}33`, fontSize: '0.82rem', color: C.DARK_MUTED, textAlign: 'center', cursor: 'pointer' }}>
                   Go Back
                 </div>
-                <div style={{ flex: 1, padding: '8px 12px', borderRadius: 6, background: WARN, fontSize: '0.6rem', color: '#1c2714', fontWeight: 700, textAlign: 'center', cursor: 'pointer' }}>
+                <div style={{ flex: 1, padding: '0.5rem 0.75rem', borderRadius: '0.375rem', background: C.WARN, fontSize: '0.82rem', color: '#1c2714', fontWeight: 700, textAlign: 'center', cursor: 'pointer' }}>
                   Override & Continue
                 </div>
               </div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 4 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.25rem' }}>
               {statusCards.map(c => (
-                <div key={c.label} style={{ background: DARK_CARD, borderRadius: 6, padding: '6px' }}>
-                  <div style={{ fontSize: '0.4rem', color: DARK_MUTED, letterSpacing: '0.06em', marginBottom: 1, fontWeight: 600 }}>{c.label}</div>
+                <div key={c.label} style={{ background: C.DARK_CARD, borderRadius: '0.375rem', padding: '0.375rem' }}>
+                  <div style={{ fontSize: '0.72rem', color: C.DARK_MUTED, letterSpacing: '0.06em', marginBottom: '0.0625rem', fontWeight: 600 }}>{c.label}</div>
                   <div style={{ fontSize: '0.65rem', fontWeight: 700, color: c.color }}>{c.value}</div>
-                  <div style={{ fontSize: '0.4rem', color: DARK_MUTED }}>{c.sub}</div>
+                  <div style={{ fontSize: '0.65rem', color: C.DARK_MUTED }}>{c.sub}</div>
                 </div>
               ))}
             </div>
@@ -68,7 +69,7 @@ export default function GovernorSection() {
           <div className="section-label">Risk Governor</div>
           <h2 className="section-h">Your edge is useless if you don't <em>follow</em> it.</h2>
           <p className="section-desc">
-            NOYRIS enforces your trading rules in real-time — blocking losing setups, sizing every position, and stopping you before a bad day becomes a blown account.
+            NOYRIS enforces your prop firm challenge rules in real-time — blocking trades that would breach daily loss limits, sizing positions within drawdown constraints, and preventing costly blowouts.
           </p>
           <div className="feature-pts">
             <div className="feature-pt">

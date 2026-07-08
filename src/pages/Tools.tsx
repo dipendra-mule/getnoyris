@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import {
   BarChart3, Lightbulb, Calculator, RefreshCw,
   Scale, ArrowRightLeft, Target, Activity, TrendingUp, Trophy, TrendingDown,
 } from "lucide-react";
 
+import SEO from '../seo/SEO'
 import {
   TXT, MUTED, MUTED2, CARD,
   BORDER, ACCENT, BG,
@@ -13,8 +15,6 @@ import {
   BreakEvenCalc, CompoundingCalc, FundedAccountCalc,
   StrategySurvivalSim, DrawdownForecasterSim, TradeFrequencySim,
 } from '../components/calculators/calculators'
-
-// ──────── Tab Configuration ────────
 
 const SECTIONS = [
   { id: "calculators", label: "Calculators" },
@@ -40,6 +40,34 @@ const SIM_TABS = [
 ] as const;
 type SimTabId = typeof SIM_TABS[number]["id"];
 
+type ToolId = CalcTabId | SimTabId;
+
+const ALL_TOOLS: { id: ToolId; section: SectionId }[] = [
+  ...CALC_TABS.map(t => ({ id: t.id as ToolId, section: "calculators" as SectionId })),
+  ...SIM_TABS.map(t => ({ id: t.id as ToolId, section: "simulators" as SectionId })),
+];
+
+const TOOL_SECTION_MAP: Record<string, SectionId> = {};
+for (const t of ALL_TOOLS) TOOL_SECTION_MAP[t.id] = t.section;
+
+const SLUG_TO_TOOL_ID: Record<string, string> = {
+  'position-size-calculator': 'position',
+  'risk-reward-calculator': 'rr',
+  'kelly-criterion-calculator': 'kelly',
+  'expectancy-calculator': 'expectancy',
+  'break-even-calculator': 'breakeven',
+  'compounding-calculator': 'compound',
+  'funded-account-calculator': 'funded',
+  'strategy-survival-simulator': 'survival',
+  'drawdown-forecaster': 'drawdown',
+  'trade-frequency-simulator': 'frequency',
+};
+
+const TOOL_ID_TO_SLUG: Record<string, string> = {};
+for (const [slug, id] of Object.entries(SLUG_TO_TOOL_ID)) {
+  TOOL_ID_TO_SLUG[id] = slug;
+}
+
 const TAB_INFO: Record<string, { title: string; desc: string; howTo: string }> = {
   position: {
     title: "Position Sizing",
@@ -58,7 +86,7 @@ const TAB_INFO: Record<string, { title: string; desc: string; howTo: string }> =
   },
   expectancy: {
     title: "Expectancy Calculator",
-    desc: "Understand the true expected value of your edge &mdash; per trade and over a full sample. A positive expectancy means your strategy is profitable over time.",
+    desc: "Understand the true expected value of your edge per trade and over a full sample. A positive expectancy means your strategy is profitable over time.",
     howTo: "Enter your win rate, average win (R), and average loss (R) to calculate your expectancy. Adjust account size and risk to see projected P&L."
   },
   breakeven: {
@@ -93,17 +121,44 @@ const TAB_INFO: Record<string, { title: string; desc: string; howTo: string }> =
   },
 };
 
-// ═══════════════════════════════════════════════════════════════════════════════
-//  MAIN TOOLS PAGE
-// ═══════════════════════════════════════════════════════════════════════════════
+const TOOL_KEYWORDS: Record<string, string> = {
+  position: "position sizing calculator, risk management, lot size calculator, stop loss distance, trading risk calculator",
+  rr: "risk reward ratio calculator, trading expectancy, reward to risk, strategy profitability calculator",
+  kelly: "kelly criterion calculator, optimal position size, bet sizing formula, kelly formula trading",
+  expectancy: "expectancy calculator, trading edge calculator, expected value trading, average win loss ratio",
+  breakeven: "break even win rate, minimum win rate calculator, breakeven trading, RRR breakeven point",
+  compound: "compounding calculator, trading growth calculator, reinvestment calculator, compound returns trading",
+  funded: "prop firm challenge simulator, funded account calculator, drawdown limit calculator, trading challenge",
+  survival: "strategy survival calculator, risk of ruin, trading survival probability, drawdown risk",
+  drawdown: "drawdown forecaster, losing streak calculator, trading drawdown prediction, worst case drawdown",
+  frequency: "trade frequency impact, trade volume calculator, scaling trading, trade frequency analysis",
+};
 
 export default function Tools() {
-  const [section, setSection] = useState<SectionId>("calculators");
-  const [calcTab, setCalcTab] = useState<CalcTabId>("position");
-  const [simTab, setSimTab] = useState<SimTabId>("survival");
+  const { toolSlug } = useParams<{ toolSlug: string }>();
+  const navigate = useNavigate();
   const [rerunKey, setRerunKey] = useState(0);
 
-  const activeTab = section === "calculators" ? calcTab : simTab;
+  const toolId = toolSlug
+    ? (SLUG_TO_TOOL_ID[toolSlug] || (TOOL_SECTION_MAP[toolSlug] ? toolSlug : undefined))
+    : undefined;
+
+  useEffect(() => {
+    if (toolSlug && !toolId) {
+      navigate('/tools', { replace: true });
+    }
+  }, [toolSlug, toolId, navigate]);
+
+  const section: SectionId = toolId && TOOL_SECTION_MAP[toolId]
+    ? TOOL_SECTION_MAP[toolId]
+    : "calculators";
+
+  const activeTab: ToolId | undefined = toolId && TOOL_SECTION_MAP[toolId]
+    ? toolId as ToolId
+    : undefined;
+
+  const tabs = section === "calculators" ? CALC_TABS : SIM_TABS;
+  const tabInfo = activeTab ? TAB_INFO[activeTab] : null;
 
   const tabBtn = (active: boolean): React.CSSProperties => ({
     padding: "7px 14px", borderRadius: 8, border: "none", cursor: "pointer",
@@ -121,8 +176,52 @@ export default function Tools() {
     transition: "all 0.2s",
   });
 
+  const toolLabel = activeTab
+    ? tabs.find(t => t.id === activeTab)?.label || ""
+    : "";
+
   return (
     <div className="tools-page" style={{ background: BG, minHeight: "100vh" }}>
+      {activeTab ? (
+        <SEO
+          title={`${tabInfo?.title || toolLabel} — Free Trading Tool`}
+          description={tabInfo?.desc || `Free ${toolLabel.toLowerCase()} calculator for traders. No sign-up required.`}
+          canonical={`https://noyris.app/tools/${TOOL_ID_TO_SLUG[activeTab] || activeTab}`}
+          keywords={TOOL_KEYWORDS[activeTab] || "trading calculator, free trading tools"}
+          jsonLd={{
+            '@type': 'WebPage',
+            name: `${tabInfo?.title || toolLabel} — NOYRIS`,
+            description: tabInfo?.desc || '',
+            breadcrumb: {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://noyris.app/' },
+                { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://noyris.app/tools' },
+                { '@type': 'ListItem', position: 3, name: tabInfo?.title || toolLabel, item: `https://noyris.app/tools/${TOOL_ID_TO_SLUG[activeTab] || activeTab}` },
+              ],
+            },
+          }}
+        />
+      ) : (
+        <SEO
+          title="Free Trading Tools"
+          description="Professional-grade trading calculators and simulators: position sizing, Kelly criterion, expectancy, break-even, compounding, drawdown forecaster & more. Free, no sign-up."
+          canonical="https://noyris.app/tools"
+          keywords="trading calculator, position sizing calculator, Kelly criterion calculator, trading expectancy, drawdown calculator, trading tools free"
+          jsonLd={{
+            '@type': 'WebPage',
+            name: 'Free Trading Tools — NOYRIS',
+            description: 'Professional-grade trading calculators and simulators. All computations run locally in your browser.',
+            breadcrumb: {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://noyris.app/' },
+                { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://noyris.app/tools' },
+              ],
+            },
+          }}
+        />
+      )}
       <style>{`
         @media(max-width:900px){
           .tools-page .tools-header{padding:1.5rem 1.5rem 0!important;}
@@ -154,37 +253,47 @@ export default function Tools() {
           .tools-page .tools-section-toggle>button{font-size:10px!important;padding:4px 10px!important;}
         }
       `}</style>
-      {/* Page Header */}
+
       <div className="tools-header" style={{ maxWidth: 960, margin: "0 auto", padding: "2rem 3rem 0" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
           <Calculator style={{ width: 20, height: 20, color: ACCENT }} />
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, fontWeight: 700, color: TXT, margin: 0 }}>Free Trading Tools</h1>
+          <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, fontWeight: 700, color: TXT, margin: 0 }}>
+            {tabInfo ? `${tabInfo.title} Calculator` : "Free Trading Tools"}
+          </h1>
         </div>
-        <p style={{ fontSize: 14, color: MUTED2, lineHeight: 1.6, maxWidth: 560 }}>
-          Professional-grade calculators and simulators to sharpen your edge &mdash; no sign-up required.
-          All computations run locally in your browser.
-        </p>
+        {tabInfo ? (
+          <p style={{ fontSize: 14, color: MUTED2, lineHeight: 1.6, maxWidth: 560 }}>
+            {tabInfo.desc}
+          </p>
+        ) : (
+          <p style={{ fontSize: 14, color: MUTED2, lineHeight: 1.6, maxWidth: 560 }}>
+            Professional-grade calculators and simulators to sharpen your edge &mdash; no sign-up required.
+            All computations run locally in your browser.
+          </p>
+        )}
 
-        {/* Section Toggle */}
         <div className="tools-section-toggle" style={{ display: "flex", gap: 8, marginTop: 24, borderBottom: `1px solid ${BORDER}`, paddingBottom: 12 }}>
           {SECTIONS.map(s => (
-            <button key={s.id} onClick={() => setSection(s.id)} style={sectionBtn(section === s.id)}>{s.label}</button>
+            <button
+              key={s.id}
+              onClick={() => {
+                const firstId = s.id === "calculators" ? CALC_TABS[0].id : SIM_TABS[0].id;
+                navigate(`/tools/${TOOL_ID_TO_SLUG[firstId] || firstId}`);
+              }}
+              style={sectionBtn(section === s.id)}
+            >
+              {s.label}
+            </button>
           ))}
         </div>
 
-        {/* Sub-tabs */}
         <div className="tools-tab-row" style={{ display: "flex", gap: 4, marginTop: 16, paddingBottom: 10 }}>
-          {(section === "calculators" ? CALC_TABS : SIM_TABS).map(t => {
-            const isActive = section === "calculators"
-              ? calcTab === t.id
-              : simTab === t.id;
+          {tabs.map(t => {
+            const isActive = activeTab === t.id;
             return (
               <button
                 key={t.id}
-                onClick={() => {
-                  if (section === "calculators") setCalcTab(t.id as CalcTabId);
-                  else setSimTab(t.id as SimTabId);
-                }}
+                onClick={() => navigate(`/tools/${TOOL_ID_TO_SLUG[t.id] || t.id}`)}
                 style={tabBtn(isActive)}
               >
                 {t.label}
@@ -205,25 +314,47 @@ export default function Tools() {
         </div>
       </div>
 
-      {/* Main Content */}
       <main key={rerunKey} className="tools-main" style={{ maxWidth: 960, margin: "0 auto", padding: "0 3rem 2rem", display: "flex", flexDirection: "column", gap: 16 }}>
-        {section === "calculators" && calcTab === "position" && <PositionSizeCalc />}
-        {section === "calculators" && calcTab === "rr" && <RiskRewardCalc />}
-        {section === "calculators" && calcTab === "kelly" && <KellyCalc />}
-        {section === "calculators" && calcTab === "expectancy" && <ExpectancyCalc />}
-        {section === "calculators" && calcTab === "breakeven" && <BreakEvenCalc />}
-        {section === "calculators" && calcTab === "compound" && <CompoundingCalc />}
-        {section === "calculators" && calcTab === "funded" && <FundedAccountCalc />}
+        {activeTab ? (
+          <>
+            {activeTab === "position" && <PositionSizeCalc />}
+            {activeTab === "rr" && <RiskRewardCalc />}
+            {activeTab === "kelly" && <KellyCalc />}
+            {activeTab === "expectancy" && <ExpectancyCalc />}
+            {activeTab === "breakeven" && <BreakEvenCalc />}
+            {activeTab === "compound" && <CompoundingCalc />}
+            {activeTab === "funded" && <FundedAccountCalc />}
+            {activeTab === "survival" && <StrategySurvivalSim />}
+            {activeTab === "drawdown" && <DrawdownForecasterSim />}
+            {activeTab === "frequency" && <TradeFrequencySim />}
+          </>
+        ) : (
+          <>
+            {section === "calculators" && (
+              <>
+                <PositionSizeCalc />
+                <RiskRewardCalc />
+                <KellyCalc />
+                <ExpectancyCalc />
+                <BreakEvenCalc />
+                <CompoundingCalc />
+                <FundedAccountCalc />
+              </>
+            )}
+            {section === "simulators" && (
+              <>
+                <StrategySurvivalSim />
+                <DrawdownForecasterSim />
+                <TradeFrequencySim />
+              </>
+            )}
+          </>
+        )}
 
-        {section === "simulators" && simTab === "survival" && <StrategySurvivalSim />}
-        {section === "simulators" && simTab === "drawdown" && <DrawdownForecasterSim />}
-        {section === "simulators" && simTab === "frequency" && <TradeFrequencySim />}
-
-        {/* Info Footer */}
         <div className="tools-info-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16, padding: 20, background: CARD, borderRadius: 12, border: `1px solid ${BORDER}` }}>
           <div>
-            <h4 style={{ fontSize: 11, fontWeight: 600, color: ACCENT, textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 8px" }}>{TAB_INFO[activeTab]?.title || ""}</h4>
-            <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.5, margin: 0 }}>{TAB_INFO[activeTab]?.desc || ""}</p>
+            <h4 style={{ fontSize: 11, fontWeight: 600, color: ACCENT, textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 8px" }}>{tabInfo?.title || "Data Privacy"}</h4>
+            <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.5, margin: 0 }}>{tabInfo?.desc || "All calculations are performed locally in your browser. Your financial data never leaves your device."}</p>
           </div>
           <div>
             <h4 style={{ fontSize: 11, fontWeight: 600, color: ACCENT, textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 8px" }}>Data Privacy</h4>
@@ -233,11 +364,10 @@ export default function Tools() {
             <h4 style={{ fontSize: 11, fontWeight: 600, color: ACCENT, textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 8px", display: "flex", alignItems: "center", gap: 6 }}>
               <Lightbulb style={{ width: 12, height: 12 }} /> How to use
             </h4>
-            <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.5, margin: 0 }}>{TAB_INFO[activeTab]?.howTo || ""}</p>
+            <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.5, margin: 0 }}>{tabInfo?.howTo || "Select a tool above to get started."}</p>
           </div>
         </div>
       </main>
-
     </div>
   );
 }

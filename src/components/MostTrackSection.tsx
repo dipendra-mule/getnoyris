@@ -1,5 +1,5 @@
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
-import { ACCENT, LOSS, PROFIT, WARN, CARD, BORDER } from '../theme'
+import { useThemeColors } from '../theme'
 
 const winners = [
   { combo: 'London · Tue · Trend F.', wr: 78, r: '2.1R', trades: 84 },
@@ -15,6 +15,7 @@ const losers = [
 
 export default function MostTrackSection() {
   const ref = useScrollAnimation()
+  const C = useThemeColors()
 
   return (
     <section className="feature-section fade-in" id="most-track" ref={ref} aria-label="Most Track">
@@ -87,30 +88,30 @@ export default function MostTrackSection() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem', marginTop: '0.5rem' }}>
             <div>
-              <div style={{ fontSize: '0.7rem', fontWeight: 700, color: LOSS, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.4rem' }}>Before NOYRIS</div>
-              <div style={{ fontSize: '0.85rem', color: '#666', lineHeight: 1.7 }}>
-                200 trades logged. Overall P&L: <strong>+$2,800</strong>. But which setups actually drive those profits? Which ones silently drain the account?
+              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: C.LOSS, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '0.4rem' }}>Before NOYRIS</div>
+              <div style={{ fontSize: '0.9rem', color: '#666', lineHeight: 1.7 }}>
+                200 trades logged. Overall P&amp;L: <strong>+$2,800</strong>. But which setups actually drive those profits? Which ones silently drain the account?
               </div>
             </div>
 
             <div>
-              <div style={{ fontSize: '0.7rem', fontWeight: 700, color: PROFIT, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.4rem' }}>After NOYRIS</div>
-              <div style={{ fontSize: '0.85rem', color: '#666', lineHeight: 1.7 }}>
+              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: C.PROFIT, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '0.4rem' }}>After NOYRIS</div>
+              <div style={{ fontSize: '0.9rem', color: '#666', lineHeight: 1.7 }}>
                 <strong>Trend Follow · London · Tuesday</strong> — 78% win rate, +2.1R expectancy.<br />
-                Asia session exposed: <strong style={{ color: LOSS }}>-62% win rate</strong>, -$2,400 drain.<br />
+                Asia session exposed: <strong style={{ color: C.LOSS }}>-62% win rate</strong>, -$2,400 drain.<br />
                 Breakout setup confirmed: 68% WR, 1.4R.<br />
-                Reversal setup flagged: <span style={{ color: LOSS }}>41% WR, avoid</span>.
+                Reversal setup flagged: <span style={{ color: C.LOSS }}>41% WR, avoid</span>.
               </div>
             </div>
 
-            <div style={{ background: CARD, borderRadius: 10, padding: '1rem 1.2rem', border: `1px solid ${BORDER}` }}>
-              <div style={{ fontSize: '0.68rem', fontWeight: 700, color: WARN, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.3rem' }}>✦ Hidden Insight Discovered</div>
+            <div style={{ background: C.CARD, borderRadius: 10, padding: '1rem 1.2rem', border: `1px solid ${C.BORDER}` }}>
+              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: C.WARN, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '0.3rem' }}>✦ Hidden Insight Discovered</div>
               <div style={{ fontSize: '0.85rem', color: '#333', lineHeight: 1.6 }}>
                 Stop trading breakouts in NY session. That single change increased expectancy by <strong>+0.6R</strong>.
               </div>
             </div>
 
-            <div style={{ fontSize: '0.88rem', color: ACCENT, fontWeight: 500, fontStyle: 'italic', lineHeight: 1.5 }}>
+            <div style={{ fontSize: '0.88rem', color: C.ACCENT, fontWeight: 500, fontStyle: 'italic', lineHeight: 1.5 }}>
               The edge was in the data all along. NOYRIS found it.
             </div>
           </div>

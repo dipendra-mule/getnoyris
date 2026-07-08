@@ -102,12 +102,12 @@ function ThemeBtn({ theme, active, onClick }: { theme: ThemeDef; active: boolean
         background: p.bg,
         border: active ? `1.5px solid ${p.accent}` : "1px solid rgba(0,0,0,0.08)",
         borderRadius: 100,
-        padding: "3px 10px 3px 8px",
+        padding: "0.2rem 0.625rem 0.2rem 0.5rem",
         cursor: "pointer",
         display: "inline-flex",
         alignItems: "center",
-        gap: 4,
-        fontSize: 10,
+        gap: '0.25rem',
+        fontSize: '0.625rem',
         fontFamily: "monospace",
         fontWeight: active ? 700 : 400,
         color: textColor,
@@ -119,9 +119,9 @@ function ThemeBtn({ theme, active, onClick }: { theme: ThemeDef; active: boolean
     >
       <span style={{
         display: "inline-block",
-        width: 6,
-        height: 6,
-        borderRadius: 6,
+        width: '0.375rem',
+        height: '0.375rem',
+        borderRadius: '0.375rem',
         background: p.accent,
         flexShrink: 0,
       }} />
@@ -153,11 +153,11 @@ export default function ThemeSettingsSection() {
     <section className="feature-section fade-in" id="features-themes" ref={ref}>
       <div className="feature-inner reversed">
         <div className="feature-visual">
-          <div style={{ width: "100%", maxWidth: 500, display: "flex", flexDirection: "column", gap: 24 }}>
+          <div style={{ width: "100%", maxWidth: 500, display: "flex", flexDirection: "column", gap: '1.5rem' }}>
             <div style={{
               display: "flex",
               flexWrap: "wrap",
-              gap: 5,
+              gap: '0.3rem',
               alignItems: "center",
             }}>
               {THEMES.map(t => (
@@ -174,8 +174,8 @@ export default function ThemeSettingsSection() {
                   background: auto ? "#4a5c1e" : "#243018",
                   border: "1px solid rgba(255,255,255,0.08)",
                   borderRadius: 100,
-                  padding: "3px 10px",
-                  fontSize: 9,
+                  padding: "0.2rem 0.625rem",
+                  fontSize: '0.5625rem',
                   color: auto ? "#e8f0d8" : "#6a8a5a",
                   cursor: "pointer",
                   fontFamily: "monospace",
@@ -191,7 +191,7 @@ export default function ThemeSettingsSection() {
               background: p.surface,
               borderRadius: 12,
               border: `1px solid ${p.accent}33`,
-              padding: 14,
+              padding: '0.875rem',
               boxShadow: `0 4px 20px ${p.accent}22`,
               transition: "all 0.3s",
             }}>
@@ -199,7 +199,7 @@ export default function ThemeSettingsSection() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                marginBottom: 10,
+                marginBottom: '0.625rem',
               }}>
                 <span style={{
                   fontSize: 9,

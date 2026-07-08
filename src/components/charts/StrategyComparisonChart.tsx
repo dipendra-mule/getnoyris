@@ -11,8 +11,6 @@ import {
 
 const STRATEGIES = ['Trend F.', 'Reversal', 'Breakout', 'Scalping', 'Swing']
 const COLORS = ['#3b82f6', '#22c55e', '#f59e0b', '#ec4899', '#8b5cf6', '#14b8a6', '#f97316', '#ef4444']
-const GRID = 'rgba(0,0,0,0.1)'
-const TICK = { fontSize: 9, fill: '#888', fontFamily: 'monospace' } as const
 
 function formatCurrency(v: number) {
   return (v >= 0 ? '+' : '') + '$' + v.toFixed(0)
@@ -45,18 +43,20 @@ function buildDummyData() {
 
 interface StrategyComparisonChartProps {
   height?: number
+  gridColor?: string
+  tickColor?: string
 }
 
-export const StrategyComparisonChart = React.memo(function StrategyComparisonChart({ height = 200 }: StrategyComparisonChartProps) {
+export const StrategyComparisonChart = React.memo(function StrategyComparisonChart({ height = 200, gridColor = 'rgba(0,0,0,0.1)', tickColor = '#888' }: StrategyComparisonChartProps) {
   const { data, strategies } = useMemo(() => buildDummyData(), [])
 
   return (
     <ResponsiveContainer width="100%" height={height}>
       <LineChart data={data} margin={MARGIN}>
-        <CartesianGrid stroke={GRID} strokeDasharray="3 4" strokeOpacity={0.4} vertical={false} />
-        <XAxis dataKey="date" tick={TICK} tickLine={false} interval="preserveStartEnd" />
-        <YAxis tick={TICK} tickLine={false} width={56} tickFormatter={tickFormatter} />
-        <ReferenceLine y={0} stroke={GRID} strokeDasharray="4 4" />
+        <CartesianGrid stroke={gridColor} strokeDasharray="3 4" strokeOpacity={0.4} vertical={false} />
+        <XAxis dataKey="date" tick={{ fontSize: 9, fill: tickColor, fontFamily: 'monospace' }} tickLine={false} interval="preserveStartEnd" />
+        <YAxis tick={{ fontSize: 9, fill: tickColor, fontFamily: 'monospace' }} tickLine={false} width={56} tickFormatter={tickFormatter} />
+        <ReferenceLine y={0} stroke={gridColor} strokeDasharray="4 4" />
         {strategies.map((strat, i) => (
           <Line
             key={strat}

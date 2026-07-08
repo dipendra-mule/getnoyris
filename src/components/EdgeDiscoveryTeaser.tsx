@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { HeatmapGridChart } from './charts'
-import { LOSS, WARN, PROFIT } from '../theme'
+import { useThemeColors } from '../theme'
 
 interface CellData {
   row: string; col: string; value: number; count: number; winRate: number; totalR: number;
@@ -50,6 +50,7 @@ const insights = [
 export default function EdgeDiscoveryTeaser() {
   const ref = useScrollAnimation()
   const navigate = useNavigate()
+  const C = useThemeColors()
 
   return (
     <section className="feature-section fade-in" id="edge-teaser" ref={ref} aria-label="Edge Discovery">
@@ -57,9 +58,9 @@ export default function EdgeDiscoveryTeaser() {
         <div className="feature-visual">
           <div className="edge-visual">
             <div className="hc-topbar">
-<div className="hc-dot" style={{ background: LOSS }} />
-<div className="hc-dot" style={{ background: WARN }} />
-<div className="hc-dot" style={{ background: PROFIT }} />
+<div className="hc-dot" style={{ background: C.LOSS }} />
+<div className="hc-dot" style={{ background: C.WARN }} />
+<div className="hc-dot" style={{ background: C.PROFIT }} />
               <span className="hc-label">Edge Discovery · Session × Day</span>
             </div>
             <div className="edge-heatmap" style={{ minHeight: 200 }}>
@@ -101,7 +102,7 @@ export default function EdgeDiscoveryTeaser() {
           <button
             className="btn-ghost"
             onClick={() => navigate('/features')}
-            style={{ fontSize: '0.82rem', padding: '0.5rem 1rem' }}
+            style={{ fontSize: '0.82rem', padding: '0.5rem 1.2rem' }}
           >
             Explore all dimensions →
           </button>

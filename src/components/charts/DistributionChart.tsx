@@ -9,9 +9,6 @@ import {
   Cell,
 } from 'recharts'
 
-const GRID = 'rgba(0,0,0,0.1)'
-const TICK = { fontSize: 9, fill: '#888', fontFamily: 'monospace' } as const
-
 const DUMMY_DATA = [
   { label: '< -3R', n: 14 },
   { label: '-2R', n: 22 },
@@ -28,18 +25,20 @@ interface DistributionChartProps {
   profitColor?: string
   lossColor?: string
   horizontal?: boolean
+  gridColor?: string
+  tickColor?: string
 }
 
-export function DistributionChart({ height = 200, profitColor = '#7ec95a', lossColor = '#e05a5a', horizontal }: DistributionChartProps) {
+export function DistributionChart({ height = 200, profitColor = '#7ec95a', lossColor = '#e05a5a', horizontal, gridColor = 'rgba(0,0,0,0.1)', tickColor = '#888' }: DistributionChartProps) {
   const data = useMemo(() => DUMMY_DATA, [])
 
   return (
     <ResponsiveContainer width="100%" height={height}>
       {horizontal ? (
         <BarChart data={data} layout="vertical" margin={{ top: 4, right: 8, bottom: 0, left: 36 }}>
-          <CartesianGrid stroke={GRID} strokeDasharray="3 4" horizontal={false} strokeOpacity={0.4} />
-          <XAxis type="number" tick={TICK} tickLine={false} />
-          <YAxis type="category" dataKey="label" tick={{ ...TICK, fontSize: 8 }} tickLine={false} width={32} />
+          <CartesianGrid stroke={gridColor} strokeDasharray="3 4" horizontal={false} strokeOpacity={0.4} />
+          <XAxis type="number" tick={{ fontSize: 9, fill: tickColor, fontFamily: 'monospace' }} tickLine={false} />
+          <YAxis type="category" dataKey="label" tick={{ fontSize: 8, fill: tickColor, fontFamily: 'monospace' }} tickLine={false} width={32} />
           <Bar dataKey="n" name="Trades" radius={[0, 3, 3, 0]}>
             {data.map((d, i) => {
               const labelStr = d.label.replace(/[<>+R\s]/g, '')
@@ -56,9 +55,9 @@ export function DistributionChart({ height = 200, profitColor = '#7ec95a', lossC
         </BarChart>
       ) : (
         <BarChart data={data} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
-          <CartesianGrid stroke={GRID} strokeDasharray="3 4" vertical={false} strokeOpacity={0.4} />
-          <XAxis dataKey="label" tick={{ ...TICK, fontSize: 8 }} tickLine={false} />
-          <YAxis tick={TICK} tickLine={false} width={26} />
+          <CartesianGrid stroke={gridColor} strokeDasharray="3 4" vertical={false} strokeOpacity={0.4} />
+          <XAxis dataKey="label" tick={{ fontSize: 8, fill: tickColor, fontFamily: 'monospace' }} tickLine={false} />
+          <YAxis tick={{ fontSize: 9, fill: tickColor, fontFamily: 'monospace' }} tickLine={false} width={26} />
           <Bar dataKey="n" name="Trades" radius={[3, 3, 0, 0]}>
             {data.map((d, i) => {
               const labelStr = d.label.replace(/[<>+R\s]/g, '')

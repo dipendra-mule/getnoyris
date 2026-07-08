@@ -15,25 +15,25 @@ export default function ExportSection() {
     <section className="feature-section fade-in" id="features-export" ref={ref}>
       <div className="feature-inner reversed">
         <div className="feature-visual">
-          <div className="h-card" style={{ width: '100%', maxWidth: 440, padding: '1rem 1.2rem' }}>
-            <div className="hc-topbar" style={{ marginBottom: 12 }}>
+          <div className="h-card" style={{ width: '100%', maxWidth: 440 }}>
+            <div className="hc-topbar" style={{ marginBottom: '0.75rem' }}>
               <div className="hc-dot" style={{ background: '#e05a5a' }} />
               <div className="hc-dot" style={{ background: '#d4a72c' }} />
               <div className="hc-dot" style={{ background: '#7ec95a' }} />
               <span className="hc-label">Export</span>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
               {exportOptions.map((opt) => (
                 <div key={opt.format} style={{
-                  display: 'flex', alignItems: 'center', gap: 10,
-                  padding: '0.6rem 0.7rem', borderRadius: 8,
+                  display: 'flex', alignItems: 'center', gap: '0.625rem',
+                  padding: '0.6rem 0.7rem', borderRadius: '0.5rem',
                   cursor: 'pointer', transition: 'background 0.15s',
                 }}
                   className="export-row"
                 >
                   <span style={{ fontSize: '1.1rem' }}>{opt.icon}</span>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: '0.72rem', color: '#e8f0d8', fontWeight: 600 }}>{opt.format}</div>
+                    <div style={{ fontSize: '0.72rem', color: '#e8f0d8', fontWeight: 700, letterSpacing: '0.12em' }}>{opt.format}</div>
                     <div style={{ fontSize: '0.62rem', color: '#6a8a5a' }}>{opt.desc}</div>
                   </div>
                   <span style={{ fontSize: '0.65rem', color: '#7ec95a' }}>Export →</span>

@@ -1,14 +1,15 @@
-import { useState, useRef, useMemo, useEffect } from 'react'
+import { useState, useRef, useMemo } from 'react'
 import { parseCSV, parseJSON, OUR_FIELDS, convertRowsToTradesWithMapping } from '../lib/csvParser'
 import { detectBroker } from '../lib/brokerDetect'
 import {
   runEdgeAnalysis, buildGenericMatrix,
-  computeReportInsights, computeTradingScore, computeImprovedScore,
+  computeReportInsights,
 } from '../lib/edgeEngine'
 import type { BrokerDetectResult } from '../lib/brokerDetect'
 import type { Trade, EdgeAnalysisResult } from '../lib/edgeEngine'
 
-import { TXT, MUTED, MUTED2, ACCENT, BG, INP_BG, BORDER2 } from '../theme'
+import SEO from '../seo/SEO'
+import { useThemeColors } from '../theme'
 import { STEPS, SAMPLE_TRADES } from './edge/EdgeShared'
 import UploadPhase from './edge/UploadPhase'
 import MapPhase from './edge/MapPhase'
@@ -18,6 +19,7 @@ import ErrorPhase from './edge/ErrorPhase'
 type Phase = 'upload' | 'map' | 'results' | 'error'
 
 export default function EdgePage() {
+  const C = useThemeColors()
   const inputRef = useRef<HTMLInputElement>(null)
   const [phase, setPhase] = useState<Phase>('upload')
   const [headers, setHeaders] = useState<string[]>([])
@@ -29,35 +31,10 @@ export default function EdgePage() {
   const [error, setError] = useState('')
   const [fileName, setFileName] = useState('')
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('edge_results')
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (parsed.trades && parsed.trades.length >= 3 && parsed.result) {
-          setTrades(parsed.trades)
-          setResult(parsed.result)
-          setFileName(parsed.fileName || 'restored')
-          setPhase('results')
-        }
-      }
-    } catch {}
-  }, [])
-
   const insights = useMemo(() => {
     if (!result || trades.length === 0) return null
     return computeReportInsights(trades, result)
   }, [result, trades])
-
-  const currentScore = useMemo(() => {
-    if (trades.length === 0) return 0
-    return computeTradingScore(trades)
-  }, [trades])
-
-  const improvedScore = useMemo(() => {
-    if (trades.length === 0 || !result) return 0
-    return computeImprovedScore(trades, result)
-  }, [trades, result])
 
   const dimensionCount = useMemo(() => {
     if (!result) return 0
@@ -70,6 +47,16 @@ export default function EdgePage() {
   const heatmapData = useMemo(() => {
     if (!result || trades.length === 0) return null
     const cells = buildGenericMatrix(trades, 'pair', 'direction', 'winRate')
+    const rows = [...new Set(cells.map(c => c.row))]
+    const cols = [...new Set(cells.map(c => c.col))]
+    if (rows.length === 0 || cols.length === 0) return null
+    const maxAbs = Math.max(...cells.map(c => Math.abs(c.value - 50)), 1)
+    return { rows, cols, cells: cells.map(c => ({ row: c.row, col: c.col, value: c.winRate - 50, count: c.count, winRate: c.winRate, totalR: c.totalR })), maxAbs }
+  }, [result, trades])
+
+  const heatmapData2 = useMemo(() => {
+    if (!result || trades.length === 0) return null
+    const cells = buildGenericMatrix(trades, 'session', 'pair', 'winRate')
     const rows = [...new Set(cells.map(c => c.row))]
     const cols = [...new Set(cells.map(c => c.col))]
     if (rows.length === 0 || cols.length === 0) return null
@@ -128,7 +115,6 @@ export default function EdgePage() {
       setResult(analysis)
       setFileName(label)
       setPhase('results')
-      try { localStorage.setItem('edge_results', JSON.stringify({ trades: withIds, result: analysis, fileName: label })) } catch {}
     } catch (e: any) {
       setError(e.message || 'Analysis failed'); setPhase('error')
     }
@@ -173,8 +159,27 @@ export default function EdgePage() {
   const stepIdx = phase === 'upload' ? 0 : phase === 'map' ? 1 : phase === 'results' ? 2 : 0
 
   return (
-    <div className="edge-page" style={{ background: BG, minHeight: '100vh' }}>
+    <div className="edge-page" style={{ background: C.BG, minHeight: '100vh' }}>
+      <SEO
+        title="Edge Discovery Engine"
+        description="Upload your broker CSV and discover your winning and losing trading patterns — powered by the same statistical engine as the desktop app."
+        canonical="https://noyris.app/edge"
+        keywords="edge discovery, trading patterns, trade analysis, CSV trade import, statistical edge, trade performance analysis"
+        jsonLd={{
+          '@type': 'WebPage',
+          '@id': 'https://noyris.app/edge',
+          name: 'Edge Discovery Engine — NOYRIS',
+          breadcrumb: {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://noyris.app/' },
+              { '@type': 'ListItem', position: 2, name: 'Edge Discovery', item: 'https://noyris.app/edge' },
+            ],
+          },
+        }}
+      />
       <style>{`
+        .edge-page{--card:#d0e0c0;--card-hover:#c0d4a8;--border:rgba(74,92,30,0.18);--border2:rgba(74,92,30,0.3);}
         @media(max-width:900px){
           .edge-page .edge-header{padding:1.5rem 1.5rem 0!important;}
           .edge-page .edge-main{padding:0 1.5rem 1.5rem!important;}
@@ -207,14 +212,14 @@ export default function EdgePage() {
           .edge-page .edge-heatmap-wrap{max-width:100%!important;padding:0.6rem!important;}
         }
       `}</style>
-      <div className="edge-header" style={{ maxWidth: 960, margin: '0 auto', padding: '2rem 3rem 0', textAlign: 'center' }}>
+      <div className="edge-header" style={{ maxWidth: 960, margin: '0 auto', padding: '1.5rem 1.5rem 0', textAlign: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginBottom: 8 }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={ACCENT} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={C.ACCENT} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
           </svg>
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, fontWeight: 700, color: TXT, margin: 0 }}>Edge Discovery Engine</h1>
+          <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, fontWeight: 700, color: C.TXT, margin: 0 }}>Edge Discovery Engine</h1>
         </div>
-        <p style={{ fontSize: 14, color: MUTED2, lineHeight: 1.6, maxWidth: 560, margin: '0 auto' }}>
+          <p style={{ fontSize: 14, color: C.MUTED2, lineHeight: 1.6, maxWidth: 560, margin: '0 auto' }}>
           Upload your broker CSV and discover your winning and losing trading patterns — powered by the same statistical engine as the desktop app.
         </p>
         <div className="edge-step-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0, marginTop: 24, marginBottom: 24 }}>
@@ -224,21 +229,21 @@ export default function EdgePage() {
                 <div style={{
                   width: 28, height: 28, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 12, fontWeight: 700, fontFamily: 'monospace',
-                  background: i <= stepIdx ? ACCENT : INP_BG,
-                  color: i <= stepIdx ? '#fff' : MUTED,
-                  border: i <= stepIdx ? 'none' : `1px solid ${BORDER2}`,
+                  background: i <= stepIdx ? C.ACCENT : C.INP_BG,
+                  color: i <= stepIdx ? '#fff' : C.MUTED,
+                  border: i <= stepIdx ? 'none' : `1px solid ${C.BORDER2}`,
                 }}>{s.num}</div>
-                <span style={{ fontSize: 11, fontWeight: i <= stepIdx ? 600 : 400, color: i <= stepIdx ? TXT : MUTED }}>{s.label}</span>
+                <span style={{ fontSize: 11, fontWeight: i <= stepIdx ? 600 : 400, color: i <= stepIdx ? C.TXT : C.MUTED }}>{s.label}</span>
               </div>
               {i < STEPS.length - 1 && (
-                <div style={{ width: 40, height: 1, background: i < stepIdx ? ACCENT : BORDER2, margin: '0 8px' }} />
+                <div style={{ width: 40, height: 1, background: i < stepIdx ? C.ACCENT : C.BORDER2, margin: '0 8px' }} />
               )}
             </div>
           ))}
         </div>
       </div>
 
-      <main className="edge-main" style={{ maxWidth: 960, margin: '0 auto', padding: '0 3rem 3rem' }}>
+      <main className="edge-main" style={{ maxWidth: 960, margin: '0 auto', padding: '0 1.5rem 2rem' }}>
         {phase === 'upload' && (
           <UploadPhase
             inputRef={inputRef}
@@ -265,18 +270,16 @@ export default function EdgePage() {
             fileName={fileName}
             detection={detection}
             insights={insights}
-            currentScore={currentScore}
-            improvedScore={improvedScore}
             dimensionCount={dimensionCount}
             heatmapData={heatmapData}
+            heatmapData2={heatmapData2}
             onReset={reset}
           />
         )}
         {phase === 'error' && (
           <ErrorPhase error={error} onRetry={reset} />
         )}
-      </main>
-
+    </main>
     </div>
   )
 }

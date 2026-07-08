@@ -27,18 +27,18 @@ export default function TradeLoggingSection() {
               background: '#f0ece4',
               borderRadius: 12,
               border: '1px solid rgba(0,0,0,0.06)',
-              padding: 14,
-              marginTop: 16,
+              padding: '0.875rem',
+              marginTop: '1rem',
             }}>
-              <div style={{ fontSize: 9, color: '#888', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>Quick entry form</div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 8 }}>
-                <div style={{ background: '#fff', borderRadius: 4, padding: '5px 8px', fontSize: 11, color: '#555' }}>EURUSD</div>
-                <div style={{ background: '#fff', borderRadius: 4, padding: '5px 8px', fontSize: 11, color: '#555' }}>Long</div>
-                <div style={{ background: '#fff', borderRadius: 4, padding: '5px 8px', fontSize: 11, color: '#555' }}>1.0850 entry</div>
-                <div style={{ background: '#fff', borderRadius: 4, padding: '5px 8px', fontSize: 11, color: '#555' }}>0.5% risk</div>
+              <div style={{ fontSize: '0.5625rem', color: '#888', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.625rem' }}>Quick entry form</div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.375rem', marginBottom: '0.5rem' }}>
+                <div style={{ background: '#fff', borderRadius: '0.25rem', padding: '0.3rem 0.5rem', fontSize: '0.6875rem', color: '#555' }}>EURUSD</div>
+                <div style={{ background: '#fff', borderRadius: '0.25rem', padding: '0.3rem 0.5rem', fontSize: '0.6875rem', color: '#555' }}>Long</div>
+                <div style={{ background: '#fff', borderRadius: '0.25rem', padding: '0.3rem 0.5rem', fontSize: '0.6875rem', color: '#555' }}>1.0850 entry</div>
+                <div style={{ background: '#fff', borderRadius: '0.25rem', padding: '0.3rem 0.5rem', fontSize: '0.6875rem', color: '#555' }}>0.5% risk</div>
               </div>
-              <div style={{ display: 'flex', gap: 4 }}>
-                <span style={{ background: '#4a5c1e', color: '#fff', borderRadius: 100, padding: '4px 10px', fontSize: 9, fontWeight: 600 }}>+ Add Trade</span>
+              <div style={{ display: 'flex', gap: '0.25rem' }}>
+                <span style={{ background: '#4a5c1e', color: '#fff', borderRadius: 100, padding: '0.25rem 0.625rem', fontSize: '0.82rem', fontWeight: 600 }}>+ Add Trade</span>
               </div>
             </div>
           </div>

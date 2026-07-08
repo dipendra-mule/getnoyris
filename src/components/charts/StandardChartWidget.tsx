@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import {
   BarChart, Bar, Area, Line, PieChart, Pie, ScatterChart, Scatter,
-  XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer,
+  XAxis, YAxis, CartesianGrid, ResponsiveContainer,
   Cell, ReferenceLine, Legend, ComposedChart,
 } from 'recharts'
 
@@ -55,35 +55,6 @@ export function StandardChartWidget({
     )
   }
 
-  const tipFmt = (v: number) => {
-    if (v >= 0) return `+${v.toFixed(2)}`
-    return `${v.toFixed(2)}`
-  }
-
-  const darkTip = {
-    contentStyle: {
-      background: '#f0ece4',
-      border: '1px solid rgba(0,0,0,0.1)',
-      borderRadius: 8,
-      fontSize: 12,
-      fontFamily: 'monospace',
-      color: '#1a1a18',
-    },
-    formatter: (v: any, name?: any) => [tipFmt(Number(v)), name],
-  }
-
-  const barTip = {
-    contentStyle: {
-      background: '#f0ece4',
-      border: '1px solid rgba(0,0,0,0.1)',
-      borderRadius: 8,
-      fontSize: 12,
-      fontFamily: 'monospace',
-      color: '#1a1a18',
-    },
-    formatter: (v: any) => [tipFmt(Number(v)), 'Value'],
-  }
-
   if (type === 'pie') {
     const pos = data.filter(d => d.value > 0)
     if (!pos.length) {
@@ -95,7 +66,6 @@ export function StandardChartWidget({
           <Pie data={pos} dataKey="value" nameKey="label" cx="50%" cy="50%" outerRadius={72} innerRadius={36}>
             {pos.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
           </Pie>
-          <Tooltip {...darkTip} />
           <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'monospace' }} />
         </PieChart>
       </ResponsiveContainer>
@@ -110,7 +80,6 @@ export function StandardChartWidget({
           <XAxis dataKey="n" name="Count" tick={TICK} tickLine={false} />
           <YAxis dataKey="value" tick={TICK} tickLine={false} width={64}
             tickFormatter={(v: number) => `${v.toFixed(1)}`} />
-          <Tooltip {...darkTip} />
           <Scatter data={data} fill={color} fillOpacity={0.8} />
         </ScatterChart>
       </ResponsiveContainer>
@@ -125,7 +94,6 @@ export function StandardChartWidget({
           <XAxis type="number" tick={TICK} tickLine={false} width={64}
             tickFormatter={(v: number) => `${v.toFixed(1)}`} />
           <YAxis type="category" dataKey="label" tick={renderLabelTick} tickLine={false} interval={0} width={80} />
-          <Tooltip {...barTip} />
           <Bar dataKey="value" radius={[0, 3, 3, 0]} isAnimationActive={false}>
             {data.map((d, i) => (
               <Cell key={i} fill={d.value >= 0 ? color : '#e05a5a'} fillOpacity={0.85} />
@@ -152,7 +120,6 @@ export function StandardChartWidget({
           <YAxis tick={TICK} tickLine={false} width={64}
             tickFormatter={(v: number) => `${v.toFixed(1)}`} />
           <ReferenceLine y={0} stroke={GRID} strokeDasharray="3 3" />
-          <Tooltip {...darkTip} />
           {isArea
             ? <Area type="monotone" dataKey="value" stroke={color} fill={`url(#cg-${color.replace('#', '')})`} strokeWidth={2} dot={false} />
             : <Line type="monotone" dataKey="value" stroke={color} strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
@@ -170,7 +137,6 @@ export function StandardChartWidget({
         <YAxis tick={TICK} tickLine={false} width={64}
           tickFormatter={(v: number) => `${v.toFixed(1)}`} />
         <ReferenceLine y={0} stroke={GRID} />
-        <Tooltip {...barTip} />
         <Bar dataKey="value" radius={[3, 3, 0, 0]} isAnimationActive={false}>
           {data.map((d, i) => (
             <Cell key={i} fill={d.value >= 0 ? color : '#e05a5a'} fillOpacity={0.85} />

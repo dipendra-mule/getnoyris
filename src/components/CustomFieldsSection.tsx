@@ -15,13 +15,13 @@ export default function CustomFieldsSection() {
     <section className="feature-section fade-in" id="features-custom-fields" ref={ref}>
       <div className="feature-inner">
         <div className="feature-visual">
-          <div style={{ width: '100%', maxWidth: 480, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ width: '100%', maxWidth: 480, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {fieldTypes.map((f) => (
               <div key={f.type} className="h-card" style={{
-                display: 'flex', alignItems: 'center', gap: 12, padding: '0.8rem 1rem',
+                display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.8rem 1rem',
               }}>
                 <div style={{
-                  width: 32, height: 32, borderRadius: 8,
+                  width: '2rem', height: '2rem', borderRadius: '0.5rem',
                   background: 'rgba(126,201,90,0.15)', color: '#7ec95a',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: '0.75rem', fontWeight: 700, flexShrink: 0,
@@ -29,14 +29,14 @@ export default function CustomFieldsSection() {
                   {f.icon}
                 </div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '0.6rem', color: '#6a8a5a', letterSpacing: '0.06em', textTransform: 'uppercase' }}>{f.type}</div>
+                  <div style={{ fontSize: '0.72rem', color: '#6a8a5a', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>{f.type}</div>
                   <div style={{ fontSize: '0.82rem', color: '#e8f0d8', fontWeight: 500 }}>{f.example}</div>
                 </div>
                 <span style={{ fontSize: '0.6rem', color: '#4a6a3a' }}>+ Add</span>
               </div>
             ))}
             <div className="h-card" style={{
-              display: 'flex', alignItems: 'center', gap: 8, padding: '0.7rem 1rem',
+              display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.7rem 1rem',
               border: '1px dashed rgba(126,201,90,0.3)', background: 'transparent',
               cursor: 'pointer',
             }}>

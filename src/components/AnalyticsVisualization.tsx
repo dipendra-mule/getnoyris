@@ -1,9 +1,10 @@
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { EquityCurveChart, StandardChartWidget } from './charts'
-import { LOSS, WARN, PROFIT } from '../theme'
+import { useThemeColors } from '../theme'
 
 export default function AnalyticsVisualization() {
   const ref = useScrollAnimation()
+  const C = useThemeColors()
 
   return (
     <section className="feature-section fade-in" id="analytics-vis" ref={ref} aria-label="Analytics and Visualization">
@@ -11,15 +12,15 @@ export default function AnalyticsVisualization() {
         <div className="feature-visual">
           <div className="dash-mockup">
             <div className="hc-topbar">
-              <div className="hc-dot" style={{ background: LOSS }} />
-              <div className="hc-dot" style={{ background: WARN }} />
-              <div className="hc-dot" style={{ background: PROFIT }} />
+              <div className="hc-dot" style={{ background: C.LOSS }} />
+              <div className="hc-dot" style={{ background: C.WARN }} />
+              <div className="hc-dot" style={{ background: C.PROFIT }} />
               <span className="hc-label">Dashboard · KPI Overview</span>
             </div>
             <div className="dm-kpis">
               <div className="dm-kpi"><div className="dm-kpi-lbl">TRADES</div><div className="dm-kpi-val">847</div></div>
               <div className="dm-kpi"><div className="dm-kpi-lbl">WIN RATE</div><div className="dm-kpi-val amber">64.3%</div></div>
-              <div className="dm-kpi"><div className="dm-kpi-lbl">PROFIT FACTOR</div><div className="dm-kpi-val">2.18</div></div>
+              <div className="dm-kpi"><div className="dm-kpi-lbl">C.PROFIT FACTOR</div><div className="dm-kpi-val">2.18</div></div>
               <div className="dm-kpi"><div className="dm-kpi-lbl">DISCIPLINE</div><div className="dm-kpi-val">81%</div></div>
             </div>
             <div className="dm-charts-row">

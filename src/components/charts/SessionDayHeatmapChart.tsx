@@ -25,7 +25,7 @@ function buildGrid(): Record<string, { value: number; count: number }> {
 function cellBg(value: number, maxAbs: number): string {
   const intensity = maxAbs > 0 ? Math.abs(value) / maxAbs : 0
   const opacity = 0.1 + intensity * 0.7
-  if (value >= 0) return `rgba(126,201,90,${opacity})`
+  if (value >= 0) return `rgba(74,92,30,${opacity})`
   return `rgba(224,90,90,${opacity})`
 }
 
@@ -35,7 +35,7 @@ function fmt(v: number): string {
   return `${v >= 0 ? '+' : '-'}$${a.toFixed(0)}`
 }
 
-export function SessionDayHeatmapChart({ compact = false, height }: { compact?: boolean; height?: number }) {
+export function SessionDayHeatmapChart({ compact = false, height, mgColor = '#888' }: { compact?: boolean; height?: number; mgColor?: string }) {
   const grid = useMemo(() => buildGrid(), [])
 
   const maxAbs = useMemo(() => {
@@ -57,9 +57,9 @@ export function SessionDayHeatmapChart({ compact = false, height }: { compact?: 
   const cellH = height
     ? Math.max(16, Math.floor((height - outerPad - headerH - legendH - (rows - 1) * gap) / rows))
     : compactMode ? 20 : 32
-  const rad = '8px'
-  const mg = '#888'
-  const profit = '#7ec95a'
+  const rad = '0px'
+  const mg = mgColor
+  const profit = '#9cc06a'
   const loss = '#e05a5a'
 
   return (
@@ -67,11 +67,11 @@ export function SessionDayHeatmapChart({ compact = false, height }: { compact?: 
       <div style={{ display: 'grid', gridTemplateColumns: `80px repeat(${days.length}, 1fr)`, gap }}>
         <div />
         {days.map(d => (
-          <div key={d} style={{ textAlign: 'center', fontSize: fs(10, 8), fontWeight: 700, color: mg, fontFamily: 'monospace', padding: '2px 0' }}>{d}</div>
+          <div key={d} style={{ textAlign: 'center', fontSize: fs(10, 7), fontWeight: 700, color: mg, fontFamily: 'monospace', padding: '2px 0' }}>{d}</div>
         ))}
         {sessions.map(sess => (
           <div key={sess} style={{ display: 'contents' }}>
-            <div style={{ fontSize: fs(10, 8), fontWeight: 600, color: mg, display: 'flex', alignItems: 'center', fontFamily: 'monospace' }}>{sess}</div>
+            <div style={{ fontSize: fs(10, 7), fontWeight: 600, color: mg, display: 'flex', alignItems: 'center', fontFamily: 'monospace' }}>{sess}</div>
             {days.map(day => {
               const cell = grid[`${sess}:${day}`]
               const value = cell.value
@@ -98,13 +98,12 @@ export function SessionDayHeatmapChart({ compact = false, height }: { compact?: 
                 >
                   {cell.count > 0 ? (
                     <>
-                      <span style={{ fontSize: fs(10, 8), fontWeight: 700, fontFamily: 'monospace', color: value >= 0 ? profit : loss, lineHeight: 1.1 }}>
+                      <span style={{ fontSize: fs(10, 7), fontWeight: 700, fontFamily: 'monospace', color: value >= 0 ? profit : loss, lineHeight: 1.1 }}>
                         {value >= 0 ? '+' : ''}{Math.abs(value) >= 10 ? value.toFixed(1) : value.toFixed(2)}
                       </span>
-                      <span style={{ fontSize: fs(8, 6), color: mg, marginTop: 1 }}>{cell.count}t</span>
                     </>
                   ) : (
-                    <span style={{ fontSize: fs(9, 7), color: 'rgba(136,136,136,0.3)' }}>—</span>
+                    <span style={{ fontSize: fs(9, 7), color: mg }}>—</span>
                   )}
                 </div>
               )
@@ -112,7 +111,7 @@ export function SessionDayHeatmapChart({ compact = false, height }: { compact?: 
           </div>
         ))}
       </div>
-      <div style={{ marginTop: 6, display: 'flex', gap: 12, fontSize: fs(9, 7), color: mg, fontFamily: 'monospace', justifyContent: 'flex-end' }}>
+      <div style={{ marginTop: 6, display: 'flex', gap: 12, fontSize: fs(9, 6), color: mg, fontFamily: 'monospace', justifyContent: 'flex-end' }}>
         <span style={{ color: loss, display: 'inline-flex', alignItems: 'center', gap: 4 }}><Circle size={8} fill="currentColor" /> Loss</span>
         <span style={{ color: profit, display: 'inline-flex', alignItems: 'center', gap: 4 }}><Circle size={8} fill="currentColor" /> Profit</span>
         <span>intensity = magnitude</span>

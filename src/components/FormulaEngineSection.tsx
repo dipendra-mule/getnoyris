@@ -30,7 +30,7 @@ export default function FormulaEngineSection() {
               </div>
             </div>
             <div style={{
-              marginTop: 16, background: '#f0ece4', borderRadius: 10,
+              marginTop: '1rem', background: '#f0ece4', borderRadius: '0.625rem',
               padding: '0.8rem 1rem', border: '1px solid rgba(0,0,0,0.06)',
               fontSize: '0.75rem', color: '#555', lineHeight: 1.7
             }}>

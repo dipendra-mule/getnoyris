@@ -10,9 +10,6 @@ import {
   ReferenceLine,
 } from 'recharts'
 
-const GRID = "rgba(0,0,0,0.1)"
-const TICK = { fontSize: 9, fill: "#888", fontFamily: "monospace" } as const
-
 interface EquityCurveDataPoint {
   i: number
   date: string
@@ -46,9 +43,14 @@ interface EquityCurveChartProps {
   height?: number
   showDD?: boolean
   showMA?: boolean
+  gridColor?: string
+  tickColor?: string
+  tooltipBg?: string
+  tooltipBorder?: string
+  activeDotStroke?: string
 }
 
-export const EquityCurveChart = React.memo(function EquityCurveChart({ height = 200, showDD = false, showMA = false }: EquityCurveChartProps) {
+export const EquityCurveChart = React.memo(function EquityCurveChart({ height = 200, showDD = false, showMA = false, gridColor = 'rgba(0,0,0,0.1)', tickColor = '#888', tooltipBg = '#f0ece4', tooltipBorder = 'rgba(0,0,0,0.06)', activeDotStroke = '#f0ece4' }: EquityCurveChartProps) {
   const uid = useId()
   const gradientId = `eqFill-${uid}`
   const ddGradientId = `ddFill-${uid}`
@@ -164,7 +166,7 @@ export const EquityCurveChart = React.memo(function EquityCurveChart({ height = 
               <stop offset="95%" stopColor="#e05a5a" stopOpacity={0.04} />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke={GRID} strokeDasharray="3 4" vertical={false} strokeOpacity={0.4} />
+          <CartesianGrid stroke={gridColor} strokeDasharray="3 4" vertical={false} strokeOpacity={0.4} />
           <XAxis
             dataKey="date"
             ticks={tickValues}
@@ -174,16 +176,16 @@ export const EquityCurveChart = React.memo(function EquityCurveChart({ height = 
               if (dateStr === firstDate) {
                 return <text x={x} y={y} fontSize="0" />
               }
-              return <text x={x} y={y} dy={6} textAnchor="middle" fill={TICK.fill as string} fontSize={TICK.fontSize}>{dateStr}</text>
+              return <text x={x} y={y} dy={6} textAnchor="middle" fill={tickColor} fontSize={9} fontFamily="monospace">{dateStr}</text>
             }}
             tickLine={false}
-            axisLine={{ stroke: GRID }}
+            axisLine={{ stroke: gridColor }}
           />
           <YAxis
             yAxisId="eq"
-            tick={TICK}
+            tick={{ fontSize: 9, fill: tickColor, fontFamily: 'monospace' }}
             tickLine={false}
-            axisLine={{ stroke: GRID }}
+            axisLine={{ stroke: gridColor }}
             tickFormatter={(v: number) => formatCurrency(v)}
             width={60}
           />
@@ -191,14 +193,14 @@ export const EquityCurveChart = React.memo(function EquityCurveChart({ height = 
             <YAxis
               yAxisId="dd"
               orientation="right"
-              tick={{ ...TICK, fill: "rgba(224,90,90,0.7)" }}
+              tick={{ fontSize: 9, fill: "rgba(224,90,90,0.7)", fontFamily: 'monospace' }}
               tickLine={false}
               axisLine={false}
               tickFormatter={(v: number) => formatCurrency(v)}
               width={56}
             />
           )}
-          <ReferenceLine yAxisId="eq" y={0} stroke={GRID} strokeDasharray="5 4" />
+          <ReferenceLine yAxisId="eq" y={0} stroke={gridColor} strokeDasharray="5 4" />
           {showDD && (
             <Area
               yAxisId="dd"
@@ -220,7 +222,7 @@ export const EquityCurveChart = React.memo(function EquityCurveChart({ height = 
             strokeWidth={2.5}
             fill={`url(#${gradientId})`}
             dot={false}
-            activeDot={{ r: 5, fill: color, stroke: "#f0ece4", strokeWidth: 2 }}
+            activeDot={{ r: 5, fill: color, stroke: activeDotStroke, strokeWidth: 2 }}
           />
           {showMA && (
             <Line
@@ -228,7 +230,7 @@ export const EquityCurveChart = React.memo(function EquityCurveChart({ height = 
               type="monotone"
               dataKey="ma"
               name="20-MA"
-              stroke="#f59e0b"
+              stroke="#d4a72c"
               strokeWidth={1.5}
               strokeDasharray="5 3"
               dot={false}
@@ -250,30 +252,30 @@ export const EquityCurveChart = React.memo(function EquityCurveChart({ height = 
             position: 'absolute',
             left: Math.min(hovered.x, containerRef.current ? containerRef.current.offsetWidth - 160 : 200),
             top: 8,
-            background: 'oklch(var(--card) / var(--card-opacity, 1))',
-            border: '1px solid oklch(var(--border))',
-            borderRadius: 'var(--radius)',
+            background: tooltipBg,
+            border: `1px solid ${tooltipBorder}`,
+            borderRadius: '8px',
             padding: '10px 14px',
             fontSize: 12,
             fontFamily: 'monospace',
             boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
             minWidth: 140,
           }}>
-            <div style={{ fontWeight: 700, marginBottom: 8, color: 'oklch(var(--accent))', fontFamily: 'monospace' }}>
+            <div style={{ fontWeight: 700, marginBottom: 8, color: '#4a5c1e', fontFamily: 'monospace' }}>
               {hovered.data.date}
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, marginBottom: 4, alignItems: 'center' }}>
-              <span style={{ color: 'oklch(var(--muted-foreground))', display: 'flex', alignItems: 'center', gap: 6 }}>
+              <span style={{ color: '#666', display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ width: 8, height: 8, borderRadius: 2, background: color, display: 'inline-block' }} />
                 Equity
               </span>
-              <span style={{ fontFamily: 'monospace', fontWeight: 700, color: hovered.data.value < 0 ? 'oklch(var(--loss))' : 'oklch(var(--profit))' }}>
+              <span style={{ fontFamily: 'monospace', fontWeight: 700, color: hovered.data.value < 0 ? '#e05a5a' : '#7ec95a' }}>
                 {formatCurrency(hovered.data.value)}
               </span>
             </div>
-            <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid oklch(var(--border))', display: 'flex', justifyContent: 'space-between', gap: 16 }}>
-              <span style={{ color: 'oklch(var(--muted-foreground))', fontSize: 11 }}>Change %</span>
-              <span style={{ fontFamily: 'monospace', fontWeight: 700, color: 'oklch(var(--accent))', fontSize: 11 }}>
+            <div style={{ marginTop: 8, paddingTop: 8, borderTop: `1px solid ${tooltipBorder}`, display: 'flex', justifyContent: 'space-between', gap: 16 }}>
+              <span style={{ color: tickColor, fontSize: 11 }}>Change %</span>
+              <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#4a5c1e', fontSize: 11 }}>
                 {(hovered.data.netChangePercent ?? 0) >= 0 ? '+' : ''}{hovered.data.netChangePercent?.toFixed(2)}%
               </span>
             </div>

@@ -12,31 +12,31 @@ export default function UploadPhase({
   return (
     <div style={{ maxWidth: 520, margin: '0 auto', textAlign: 'center' }}>
       <div
-        style={{ background: '#1c2714', borderRadius: 20, padding: '1.2rem', border: '1px solid rgba(255,255,255,0.08)', cursor: 'pointer', boxShadow: '0 12px 40px rgba(0,0,0,0.12)' }}
+        style={{ background: 'var(--card)', borderRadius: 20, padding: '1.2rem', border: '1px solid var(--border)', cursor: 'pointer', boxShadow: '0 12px 40px rgba(0,0,0,0.06)' }}
         onDragOver={e => e.preventDefault()}
         onDrop={onDrop}
         onClick={() => inputRef.current?.click()}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-          <div style={{ display: 'flex', gap: 5 }}><span style={{ width: 8, height: 8, borderRadius: '50%', background: '#e05a5a', display: 'inline-block' }} /><span style={{ width: 8, height: 8, borderRadius: '50%', background: '#d4a72c', display: 'inline-block' }} /><span style={{ width: 8, height: 8, borderRadius: '50%', background: '#7ec95a', display: 'inline-block' }} /></div>
-          <span style={{ fontSize: 9, color: '#6a8a5a', fontWeight: 500, letterSpacing: 0.03 }}>Free Demo — Generate Your Report</span>
+          <div style={{ display: 'flex', gap: 5 }}><span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--loss)', display: 'inline-block' }} /><span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--warn)', display: 'inline-block' }} /><span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--profit)', display: 'inline-block' }} /></div>
+          <span style={{ fontSize: 9, color: 'var(--muted2)', fontWeight: 500, letterSpacing: 0.03 }}>Free Demo — Generate Your Report</span>
         </div>
-        <div style={{ background: '#243018', border: '1.5px dashed #4a6a3a', borderRadius: 10, padding: '2.5rem 1.4rem', textAlign: 'center', marginBottom: 12 }}>
+        <div style={{ background: 'var(--card-hover)', border: '1.5px dashed var(--border2)', borderRadius: 10, padding: '2.5rem 1.4rem', textAlign: 'center', marginBottom: 12 }}>
           <div style={{ marginBottom: 8 }}>
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6a8a5a" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--muted2)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
             </svg>
           </div>
-          <div style={{ fontSize: 13, color: '#9abf88', fontWeight: 500, marginBottom: 4 }}>Drop your broker CSV here</div>
-          <div style={{ fontSize: 11, color: '#4a6a3a' }}>or click to browse — MT4, TOS, IBKR, NinjaTrader, +17 brokers</div>
+          <div style={{ fontSize: 13, color: 'var(--text)', fontWeight: 500, marginBottom: 4 }}>Drop your broker CSV here</div>
+          <div style={{ fontSize: 11, color: 'var(--muted2)' }}>or click to browse — MT4, TOS, IBKR, NinjaTrader, +17 brokers</div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'center' }}>
           {['MT4/5', 'cTrader', 'ThinkorSwim', 'IBKR', 'NinjaTrader', 'Binance', 'Bybit', 'Tradovate', '+ more'].map(b => (
-            <span key={b} style={{ background: '#243018', color: '#6a8a5a', padding: '3px 8px', borderRadius: 4, fontSize: 10, fontFamily: 'monospace' }}>{b}</span>
+            <span key={b} style={{ background: 'var(--card-hover)', color: 'var(--muted2)', padding: '3px 8px', borderRadius: 4, fontSize: 10, fontFamily: 'monospace' }}>{b}</span>
           ))}
         </div>
         <input ref={inputRef} type="file" accept=".csv,.tsv,.json" onChange={onSelect} style={{ display: 'none' }} />
-        <div style={{ textAlign: 'center', marginTop: 14, fontSize: 11, color: '#4a6a3a' }}>
+        <div style={{ textAlign: 'center', marginTop: 14, fontSize: 11, color: 'var(--muted)' }}>
           Your data stays in your browser. <strong>100% private.</strong>
         </div>
       </div>

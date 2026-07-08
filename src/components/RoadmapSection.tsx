@@ -38,8 +38,8 @@ export default function RoadmapSection() {
           {phases.map((p) => (
             <div key={p.phase} className="h-card" style={{ padding: '1.2rem 1rem' }}>
               <div style={{
-                fontSize: '0.6rem', fontWeight: 700, color: p.color,
-                textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.8rem',
+                fontSize: '0.72rem', fontWeight: 700, color: p.color,
+                textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '0.8rem',
               }}>
                 {p.phase}
               </div>

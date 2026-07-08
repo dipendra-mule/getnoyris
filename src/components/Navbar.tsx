@@ -36,7 +36,7 @@ export default function Navbar() {
   return (
     <nav className={scrolled ? 'scrolled' : ''} role="navigation" aria-label="Main navigation">
       <div className="nav-logo" onClick={() => navigate('/')}>
-        <img src="/mainlogo.png" alt="" style={{ height: 34, display: 'block', filter: 'brightness(0.35) sepia(1) hue-rotate(35deg) saturate(2)' }} />
+        <img src="/mainlogo.png" alt="" style={{ height: 24, display: 'block', filter: 'brightness(0.35) sepia(1) hue-rotate(35deg) saturate(2)' }} />
         <span>NOYRIS</span>
       </div>
       <div className="nav-links">

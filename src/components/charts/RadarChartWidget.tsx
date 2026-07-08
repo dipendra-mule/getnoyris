@@ -1,5 +1,5 @@
 import React from "react";
-import { RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, Tooltip, ResponsiveContainer, Legend } from "recharts";
+import { RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, ResponsiveContainer, Legend } from "recharts";
 
 interface RadarDataPoint {
   subject: string;
@@ -30,15 +30,6 @@ export function RadarChartWidget({ data }: { data: RadarDataPoint[] }) {
           domain={[-maxVal, maxVal]}
           tick={{ fontSize: 8, fill: "#888" }}
           axisLine={false}
-        />
-        <Tooltip
-          contentStyle={{
-            background: "#f0ece4",
-            border: "1px solid rgba(0,0,0,0.1)",
-            borderRadius: "8px",
-            fontSize: 12,
-            color: "#1a1a18",
-          }}
         />
         {groups.map((g, i) => (
           <Radar

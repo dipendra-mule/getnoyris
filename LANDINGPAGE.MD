@@ -1,348 +1,210 @@
-# NOYRIS Landing Page — Full Codebase Review
+# NOYRIS Landing Page — User-Facing Overview
 
-## Overview
+## Brand Overview
 
-A single-page marketing site + 3 sub-pages for **NOYRIS**, a desktop trading journal & analytics application. Built with React 18 + TypeScript + Vite. Styling is a hybrid of vanilla CSS (index.css) and extensive inline styles.
-
-**Live URL:** https://noyris.app  
-**Repository:** https://github.com/dipendra-mule/NOYRIS  
-**Tagline:** *Find Your Trading edge.*
-
----
-
-## Tech Stack
-
-| Concern | Choice |
-|---|---|
-| Framework | React 18 (no meta-framework) |
-| Language | TypeScript 5 |
-| Bundler | Vite 5 |
-| Charts | Recharts 3.x |
-| Icons | Lucide React |
-| Animations | IntersectionObserver (custom hook) + CSS keyframes |
-| Routing | State-based `useState<'home'|'docs'|'tools'|'edge'>` (no React Router) |
-| CSS | Single `index.css` (878 lines) + inline styles |
-| Fonts | Google Fonts: Playfair Display (headings) + Inter (body) |
-| Package size | ~593 KB vendor (recharts), ~171 KB app |
+**Product:** NOYRIS — a desktop trading journal and analytics application for prop firm traders.
+**Tagline:** *Find Your Trading Edge.*
+**Website:** https://noyris.app
+**Target Audience:** Prop firm challenge traders (FTMO, 5ers, Apex, Topstep, etc.) who want to track compliance, analyze performance, and discover their trading edge.
 
 ---
 
-## Directory Structure
+## Navigation (visible on all pages)
 
-```
-src/
-├── App.tsx                   # Root: Navbar + conditional page rendering + Footer
-├── main.tsx                  # ReactDOM entry
-├── index.css                 # ALL global CSS (878 lines, 5 responsive breakpoints)
-├── vite-env.d.ts
-├── components/
-│   ├── Navbar.tsx            # Sticky top nav with 4 links + pricing CTA
-│   ├── Hero.tsx              # Hero section with "Edge Cards" and heatmap
-│   ├── Footer.tsx            # Simple footer with links + copyright
-│   ├── MostTrackSection.tsx  # "Most Tracked" winning/losing combos
-│   ├── DashboardSection.tsx  # Dashboard KPI preview
-│   ├── TradeLoggingSection.tsx # 3-phase trade logging UI
-│   ├── EdgeDiscoverySection.tsx # Edge Discovery heatmap + insight cards
-│   ├── CrossAnalyzeSection.tsx  # Multi-dimensional cross-analysis
-│   ├── DataLabSection.tsx    # Formula engine / derived fields
-│   ├── CsvImportSection.tsx  # CSV import flow with broker detection
-│   ├── ThemeSettingsSection.tsx # Theme color swatches
-│   ├── ChartsCollage.tsx     # Horizontal scrolling chart carousel
-│   ├── WhyDesktop.tsx        # "Why Desktop?" 3-card section
-│   ├── TrustBar.tsx          # Trust metrics bar
-│   ├── PricingSection.tsx    # Pricing card ($249 one-time)
-│   ├── Testimonials.tsx      # Testimonial grid
-│   ├── WhoIsForSection.tsx   # Target audience section
-│   ├── HundredTradesCtaSection.tsx # CTA section
-│   ├── FinalCTA.tsx          # Final call-to-action
-│   ├── HowItWorks.tsx        # How it works 3-step
-│   ├── DiscoverEdgeSection.tsx # **ORPHANED** — not imported anywhere
-│   └── charts/               # 11 reusable chart widgets
-│       ├── index.ts          # Re-exports all charts
-│       ├── EquityCurveChart.tsx       # Area + line equity curve (185 lines)
-│       ├── SessionDayHeatmapChart.tsx # Session × Day P&L heatmap (123 lines)
-│       ├── StrategyComparisonChart.tsx # Multi-strategy line overlay (84 lines)
-│       ├── DistributionChart.tsx       # R-multiple distribution bar (79 lines)
-│       ├── HeatmapGridChart.tsx        # Generic heatmap grid (150 lines)
-│       ├── BubbleChartWidget.tsx       # Bubble chart (68 lines)
-│       ├── RadarChartWidget.tsx        # Strategy radar (61 lines)
-│       ├── WaterfallChart.tsx          # P&L waterfall (56 lines)
-│       ├── CDFChart.tsx                # Cumulative distribution (82 lines)
-│       ├── TreemapChart.tsx            # Pair exposure treemap (185 lines)
-│       └── StandardChartWidget.tsx     # Generic bar/line wrapper (158 lines)
-├── pages/
-│   ├── Docs.tsx              # Documentation/FAQ page (318 lines)
-│   ├── Tools.tsx             # Free trading calculators (1106 lines — LARGEST FILE)
-│   └── EdgePage.tsx          # Edge Discovery Engine (942 lines)
-├── hooks/
-│   └── useScrollAnimation.ts # IntersectionObserver fade-in hook
-├── data/
-│   ├── chartData.ts          # Seeded pseudo-random chart data generators (279 lines)
-│   └── testimonials.ts       # Testimonial content array
-├── types/
-│   └── charts.ts             # Shared chart data type interfaces
-└── lib/
-    ├── csvParser.ts          # CSV/JSON parsing + field mapping (213 lines)
-    ├── brokerDetect.ts       # Broker auto-detection logic (357 lines)
-    └── edgeEngine.ts         # Statistical edge analysis engine (553 lines)
-```
+A sticky top bar with the NOYRIS logo on the left, then these links:
+- **Home** — scrolls to top
+- **Features** — goes to /features page listing all features
+- **Docs** — goes to /docs documentation page
+- **Pricing** — scrolls to pricing section on the home page
+- **Find Edge** — goes to /edge interactive wizard
+- **Tools** — goes to /tools free calculators page
+- **Get NOYRIS — $249** button (right side) — scrolls to pricing/signup
 
 ---
 
-## Color Palette
+## Pages & What Users See
 
-### Brand Colors
-```
-Accent Green:  #4a5c1e   (primary green — buttons, highlights, em text)
-Dark Card BG:  #1c2714   (hero cards, dashboards, pricing, footer)
-Light BG:      #f5f2eb   (page background, warm off-white)
-Card BG:       #f0ece4   (section cards, hover states)
-Card Hover:    #e8e2d6   (darker card variant)
-Text Primary:  #1a1a18   (near-black)
-Text Muted:    #888/#666 (#999 for footer links)
-```
+### 1. Home Page (/)
+The main marketing landing page. Sections scroll vertically from top to bottom:
 
-### Semantic Colors (in-components, constants `TXT`/`MUTED`/`PROFIT`/`LOSS`/`WARN`/`ACCENT`/`BLUE`)
-```
-Profit Green:  #7ec95a   (win rates, positive P&L)
-Loss Red:      #e05a5a   (loss rates, negative P&L)
-Warning Amber: #d4a72c   (caution signals)
-Accent Green:  #4a5c1e   (consistent with brand)
-Blue:          #3b82f6   (rare use)
-```
+#### Section 1: Hero
+- Tagline: "Prop Firm Challenge & Analytics App"
+- Headline: "Pass Your Prop Firm Challenge."
+- Sub-text about tracking compliance, finding edge, passing evaluations for FTMO, 5ers, Apex, Topstep
+- 4 benefit bullets: track daily loss/drawdown compliance, learn which setups pass challenges, monitor profit targets/consistency scores, track payouts/scaling tiers
+- "No spreadsheets. No coding. No cloud subscriptions."
+- "The command center for prop firm traders."
+- Two CTA buttons: "Get NOYRIS — $249" and "Explore features"
+- Right side: 3 stacked dark cards showing:
+  - **Your Best Edge** — a winning combo (USDJPY, ICT Silver Bullet, London) with stats (78% WR, 2.8 PF, +1.8R)
+  - **Your Worst Drag** — a losing combo (GBPJPY, Scalp, NY AM) with stats (32% WR, 0.6 PF, -1.2R, -$2,340)
+  - **Session × Day P&L Heatmap** — color-coded grid
+- Floating trade tickers with P&L (+$320, +$580, -$145, -$105)
 
----
+#### Section 2: MostTrackSection — "Proof of Insight"
+- Headline: "Your trades are hiding your edge."
+- Left side: Pattern Discovery UI showing "Winning Combinations" (London·Tue·Trend F. at 78% WR) vs "Dragging You Down" (Pacific·Mon·Scalping at 24% WR) with horizontal bar charts
+- Right side:
+  - "Before NOYRIS" — 200 trades, +$2,800 P&L but no visibility into what works
+  - "After NOYRIS" — specific breakdowns (Trend Follow·London·Tuesday = 78% WR, Asia session = -62% WR drain)
+  - "Hidden Insight Discovered" callout — Stop trading breakouts in NY session, increased expectancy by +0.6R
+  - "The edge was in the data all along. NOYRIS found it."
 
-## App.tsx — Routing & Layout
+#### Section 3: CsvVsNoyrisSection — "Built for Prop Firm Traders"
+- Headline: "Your challenge compliance shouldn't live in a spreadsheet."
+- Side-by-side comparison:
+  - **Left (Your Spreadsheet)** — Shows a grid of trades with Excel formula, basic P&L sum, labeled "Manual formulas. No edge detection. No alerts."
+  - **Arrow →**
+  - **Right (What NOYRIS Found)** — Dark card showing edge insight: GBPJPY scalps cost $2,340, London Tuesday trend trades made $4,890. Bottom insight: if you cut the first and traded more of the second, you'd be up $7,230. Shows "Edge: Trend Follow · London · Tuesday · 78% WR · +2.1R expectancy"
+- CTA: "Stop spreadsheet trading —"
 
-**Navigation is state-based** (no React Router). `useState<'home'|'docs'|'tools'|'edge'>` controls which page renders.
+#### Section 4: GovernorSection — "Risk Governor"
+- Headline: "Your edge is useless if you don't follow it."
+- Visual: Dark card showing "Risk Governor · Challenge Rules Active" with a "Trade Blocked by Governor" alert — GBPJPY Short NY AM Scalp blocked because it matches a known losing pattern (-$2,340 over 23 trades). Two buttons: "Go Back" and "Override & Continue"
+- Status cards showing: Losing Streak (3), Drawdown (-4.2%), Today (+$186), Circuit Breakers (0 Tripped)
+- Feature bullets:
+  - Auto-blocks trades matching proven losing patterns before you enter
+  - Sizes every position using Kelly criterion adjusted for current streak and drawdown
+  - Circuit breakers stop you after a bad day, week, or drawdown limit
+  - Funded account presets: FTMO, Topstep, 5ers, Apex — rules built in
+- Link: "See how we compare →"
 
-```
-App
-├── <Navbar currentPage={page} onNavigate={setPage} />   ← ALWAYS visible
-├── {page === 'home' && <div className="page">           ← Home sections
-│     Hero, MostTrack, EdgeDiscovery, CrossAnalyze,
-│     Dashboard, CsvImport, HundredTradesCta, Pricing,
-│     TradeLogging, ChartsCollage, Testimonials, TrustBar,
-│     WhyDesktop, DataLab, ThemeSettings, FinalCTA
-│   </div>}
-├── {page === 'docs' && <Docs onNavigate={setPage} />}
-├── {page === 'tools' && <Tools onNavigate={setPage} />}
-├── {page === 'edge' && <EdgePage onNavigate={setPage} />}
-└── <Footer />                                            ← ALWAYS visible
-```
+#### Section 5: EdgeDiscoveryTeaser — "Edge Discovery"
+- Headline: "Stop guessing. Know what works."
+- Visual: Interactive heatmap showing "Win Rate by Session × Day" (Session rows: Asia, London, NY AM, Pacific — Day columns: Mon-Fri) with insight badges ("London Tue — 75% WR, 1.8R" proven / "Pacific Mon — 28% WR, avoid")
+- 3 questions the tool answers:
+  - Which session×day combos actually make money?
+  - Which setups are silently draining your account?
+  - Statistical edge scoring — not gut feel
+- Link: "Explore all dimensions →"
 
-### Navbar (Navbar.tsx)
-- Sticky top bar with scroll shadow
-- 4 links: Features (scrolls to #features on home, navigates home otherwise), Docs, Tools, Edge
-- Active page is highlighted (bold + dark color)
-- "See pricing" ghost button scrolls to `#pricing`
-- "Get NOYRIS — $249" solid button scrolls to `#pricing`
+#### Section 6: HiddenMoneyLeaks — "Hidden Money Leaks"
+- Headline: "Your biggest losses aren't the ones you see."
+- Sub-text: "Spreadsheets don't expose blind spots. NOYRIS does."
+- 3 leak cards:
+  1. **The Commission Drain** — "47% of your trades are on <40% WR setups. You're paying $34 per trade to lose money on setups you shouldn't be trading."
+  2. **The Session Blindspot** — "NY breakouts: 41% WR · London trend: 78% WR. You trade your worst setup 3x more often than your best one. And you never noticed."
+  3. **The Exit Leak** — "Avg winner: +0.8R · Avg loser: -1.2R. You cut winners short 60% of the time. That's 2.1R of potential profit lost per trade."
 
----
+#### Section 7: AnalyticsVisualization — "Analytics & Visualization"
+- Headline: "See your real performance in seconds."
+- Visual: Dashboard mockup with 4 KPI cards (TRADES: 847, WIN RATE: 64.3%, PROFIT FACTOR: 2.18, DISCIPLINE: 81%) plus Equity Curve and Monthly P&L charts
+- 3 feature bullets:
+  - Know your real win rate, profit factor, and discipline score at a glance
+  - Spot drawdown patterns before they compound into losses
+  - Track your discipline score vs. P&L — see where emotions cost you
 
-## Home Page Sections (in order from top to bottom)
+#### Section 8: ChartsCollage — "Charts Collage"
+- Headline: "Every angle of your trading, visualized."
+- 3 horizontal auto-scrolling rows of chart cards showing 11 chart types:
+  - Row 1: Equity Curve, R Distribution, Strategy Comparison, Pie Chart
+  - Row 2: Session × Day Heatmap, Bubble Chart, Strategy Radar
+  - Row 3: Waterfall, Treemap, Heatmap Grid, Horizontal Bar
+- Labels below: "Unlimited custom charts · 11 chart types"
 
-1. **Hero** — Two-column layout: left has tagline + benefit list + CTAs; right has 3 stacked dark cards showing "Your Best Edge", "Your Worst Drag", and a Session×Day heatmap with floating trade tickers.
+#### Section 9: CompetitorComparison — "Compare Alternatives"
+- Headline: "How does NOYRIS compare?"
+- Sub-text: "One payment. Lifetime access. Offline privacy. No other trading journal offers all three."
+- Comparison table:
+  - **NOYRIS** ($249 lifetime) vs **Tradervue** ($29/mo) vs **Edgewonk** ($199/yr) vs **Tradersync** ($30/mo) vs **TradesViz** ($22/mo)
+  - Features compared: 100% Offline + Desktop, Edge Discovery using Custom Fields, Multi-Dimension Edge Builder, Cross Analysis + Heatmap Charts, Custom Chart Builder, 3-Phase Logging, Auto Mapping + Transform Rules, Insights & Alerts, Risk Governor, Strict Mode, Funded Account Rule Presets, Trading Plan Generation, Multi-Journal, 100+ Themes, Full Customization Presets, Lifetime License
+  - NOYRIS dominates with checkmarks across all features
 
-2. **Most TrackSection** — Two overlapping dark cards showing winning vs losing trade combinations with horizontal bar charts and an insight footer.
+#### Section 10: FAQ
+- Headline: "Frequently asked questions."
+- Accordion-style FAQ with expandable items:
+  - What operating systems are supported? (Windows 10/11, macOS 12+)
+  - Is NOYRIS available on mobile? (Desktop only, mobile companion on roadmap)
+  - How do I back up my trade data? (Local SQLite, JSON snapshot export)
+  - Can I import trades from my broker? (Yes, CSV/TSV from MT4/5, TOS, IBKR, NinjaTrader, etc.)
+  - Does NOYRIS support crypto trading? (Yes, free-text pair field)
+  - Can I use NOYRIS with multiple monitors? (Yes)
+  - How do I update the app? (Auto-check on launch, free updates)
+  - Can I recover deleted trades? (Only from backups)
+- Link: "Still have questions? Visit our docs."
 
-3. **EdgeDiscoverySection** — Interactive heatmap (Session×Day, Pair×Session, Strategy×Day) with selectable tabs and insight cards below.
+#### Section 11: PricingSection
+- Label: "Pricing"
+- Headline: "One payment. Yours forever."
+- Sub-text: "No subscriptions. No monthly fees. No price hikes. Pay once and own NOYRIS for life — including every future update."
+- Price: **$249** ~~$599~~ with "FOUNDING PRICE" badge
+- "One-time · Lifetime license · All platforms"
+- Feature list: Full desktop app (Windows, Mac, Linux), 14 chart types, 85+ visual themes, Edge Discovery + Data Lab, Smart CSV import, Unlimited journals + funded account rules, All future updates included
+- CTA: "Get NOYRIS for $249"
+- "30-day money-back guarantee"
 
-4. **CrossAnalyzeSection** — Multi-dimensional cross-analysis with two selectors (dimension X vs dimension Y) and a results table.
-
-5. **DashboardSection** — Desktop app dashboard preview with KPI grid and mini chart mockups.
-
-6. **CsvImportSection** — CSV import flow mockup showing drop zone, broker detection, field mapping, progress stepper, and supported brokers strip.
-
-7. **HundredTradesCtaSection** — CTA section.
-
-8. **PricingSection** — Dark background pricing card: $249 one-time (was $599), list of features, "30-day money-back guarantee".
-
-9. **TradeLoggingSection** — 3-phase trade logging UI (Pre-Trade Plan, Real-Time Execution, Post-Trade Review).
-
-10. **ChartsCollage** — Horizontal auto-scrolling carousel showing all 11 chart types.
-
-11. **Testimonials** — 5 testimonials in a responsive grid, each with a green top border accent.
-
-12. **TrustBar** — Metrics bar (trustpilot score, downloads, trades analyzed, etc.) on a darker background.
-
-13. **WhyDesktop** — 3-column "Why Desktop?" section explaining benefits.
-
-14. **DataLabSection** — Formula engine preview showing computed field cards and a formula expression builder.
-
-15. **ThemeSettingsSection** — 33 color swatches and 5 card preset styles.
-
-16. **FinalCTA** — Closing call-to-action with "Get NOYRIS — $249" button.
-
----
-
-## Sub-Pages
-
-### Docs (Docs.tsx — 318 lines)
-- **Layout:** Sticky sidebar navigation (6 sections) + main content
-- **Sections:** Getting Started, Trade Entry, Edge Discovery, Formulas & Data Lab, Journals & Funded Accounts, FAQ
-- **Content:** Static text with bullet lists and FAQ accordion cards
-- **Styling:** Inline styles + `.docs-*` CSS classes
-
-### Tools (Tools.tsx — 1106 lines) — LARGEST FILE
-- **Layout:** Single column with responsive tabs
-- **Tabs:** Calculators (Position Size, Risk/Reward, Pip Value, Margin, Funded Account) | Simulators (Strategy Survival, Drawdown Forecaster, Trade Frequency)
-- **Calculators:** Interactive forms with Recharts visualizations and results cards
-- **Simulators:** Monte Carlo-style simulations with animated charts
-- **Footer area:** Info grid showing active tab description, data privacy note, and usage tips
-- **Styling:** All inline styles with constants TXT/MUTED/ACCENT etc., plus responsive `<style>` tag
-
-### EdgePage (EdgePage.tsx — 942 lines)
-- **Layout:** Multi-phase wizard (Upload → Map → Results) with progress stepper
-- **Upload phase:** File drag-and-drop zone, auto-broker detection, sample data button
-- **Map phase:** Field mapping interface (detected fields → OUR_FIELDS)
-- **Results phase:** Trading Efficiency Score gauge, locked analysis grid (Session×Day, Pair×Session, etc.), key insights, sample CTA
-- **Styling:** All inline styles with constants, plus responsive `<style>` tag
-- **Note:** This page no longer has an inline nav — it uses the main Navbar from App.tsx
-
----
-
-## Chart Components (src/components/charts/)
-
-All charts use **Recharts**. Located in `charts/` with a barrel `index.ts` export.
-
-| Chart | File | Lines | Recharts Components Used |
-|---|---|---|---|
-| EquityCurveChart | EquityCurveChart.tsx | 185 | AreaChart, LineChart, ReferenceLine, Tooltip |
-| SessionDayHeatmapChart | SessionDayHeatmapChart.tsx | 123 | Custom SVG grid |
-| StrategyComparisonChart | StrategyComparisonChart.tsx | 84 | LineChart, Legend |
-| DistributionChart | DistributionChart.tsx | 79 | BarChart, ReferenceLine |
-| HeatmapGridChart | HeatmapGridChart.tsx | 150 | Custom SVG grid |
-| BubbleChartWidget | BubbleChartWidget.tsx | 68 | ScatterChart, ZAxis |
-| RadarChartWidget | RadarChartWidget.tsx | 61 | RadarChart, PolarGrid |
-| WaterfallChart | WaterfallChart.tsx | 56 | BarChart, ReferenceLine |
-| CDFChart | CDFChart.tsx | 82 | AreaChart |
-| TreemapChart | TreemapChart.tsx | 185 | Custom SVG (not Recharts) |
-| StandardChartWidget | StandardChartWidget.tsx | 158 | LineChart, BarChart, ComposedChart |
+#### Section 12: FinalCTA
+- Headline: "Stop guessing what your edge is."
+- CTA: "Get NOYRIS — $249 lifetime"
+- Sub-text: "Desktop app · 100% offline · 30-day guarantee"
 
 ---
 
-## Data Generation (src/data/chartData.ts)
-
-Uses a **seeded PRNG** (`mulberry32` with seed 42) to generate realistic-looking financial data deterministically. Generators produce:
-
-- Equity curve data (180 points)
-- Monthly P&L (12 months)
-- Session × Day heatmap cells (20 cells)
-- Win rate heatmap (20 cells)
-- R-multiple distribution (8 bins)
-- Strategy radar data (5 strategies × 5 metrics)
-- Strategy comparison equity curves (5 strategies × 60 points)
-- Trade scatter data (100 points)
-- Waterfall data (8 items)
-- Treemap data (8 pairs)
-- Bubble widget data (8 points)
-- CDF data (100 points)
-- Generic heatmap grid data (rows × cols)
+### 2. Features Page (/features)
+A full-page listing of every feature as individual expandable sections (or deep-linkable):
+1. **Dashboard & Analytics** — Configurable KPI dashboard with 14 chart types (Equity Curve, R Distribution, Session Heatmap, PnL Calendar, Bubble, Radar, Waterfall, CDF, Treemap, Funnel, Strategy Comparison, Monte Carlo, Duration Scatter, Rolling Expectancy). Custom chart builder with filters.
+2. **Trade Logging** — 3-phase system: Setup Plan (strategy, direction, risk, pre-trade checklist), Entry Log (price, size, emotion, tags), Post Review (exit, P&L, R multiple, mistakes, discipline score, screenshot). Auto-calculates P&L/R-multiples, emotion tracking, high-risk alerts, trading plan generation.
+3. **Automatic Edge Discovery** — Analyzes trades across every dimension (pair, strategy, session, direction, day, setup quality). Interactive heatmap with 3 tabs: Session×Day, Strategy×Direction, Setup×Outcome. Edge scoring combining win rate × avg R × sample size × consistency. Multi-dimension edge builder, auto-generated trading plan recommendations.
+4. **Cross Analysis** — Compare any two dimensions side-by-side (Strategy×Session, Direction×Day, Setup Quality×Market). Heatmap chart builder with win rate, R, or trade count as color-coded grid.
+5. **Formula Engine** — Create custom metrics using Math.js with 15+ built-in variables per trade (entry/exit price, P&L, risk%, duration, etc.). Works in charts, tables, custom reports.
+6. **CSV Import** — Smart import from MT4/5, ThinkorSwim, IBKR, NinjaTrader, TradeStation, Darwinex. Auto-detects broker, date formats, direction conventions. Auto column mapping with confidence scores.
+7. **85+ Themes & Customization** — Dark, light, dim, and special theme groups (NOYRIS Dark, serika, dracula, catppuccin, nord, gruvbox, tokyo night, etc.). OKLCH color system. Override any color with live preview. 8 card styles, 6 chart schemes, font scale, border radius, animation toggles.
+8. **Custom Fields & Data Lab** — 4 field types (Number, Text, Boolean, Select). Fields appear inline in trade entry form. Use in charts, formulas, edge discovery, and filters.
+9. **Export & Reporting** — CSV export with custom fields, PDF performance reports, PNG/SVG chart exports, JSON snapshots for backup.
+10. **Roadmap** — In Progress: Mobile companion, AI trade scoring, Multi-account consolidation. Next: TradingView integration, Auto journal sync via API, Broker API import. Later: Community edge sharing, Paper trading journal, Team/coach accounts.
 
 ---
 
-## Library Functions (src/lib/)
-
-### csvParser.ts (213 lines)
-- `parseCSV(text: string)` — Parses raw CSV text into rows of Record<string, string>
-- `parseJSON(text: string)` — Parses raw JSON text into rows
-- `OUR_FIELDS` — 14 standard field definitions with display names, types, descriptions
-- `convertRowsToTradesWithMapping(rows, mapping)` — Maps raw CSV columns to OUR_FIELDS
-
-### brokerDetect.ts (357 lines)
-- `detectBroker(rows, columnNames)` — Auto-detects broker from column patterns
-- Detects: **MT4, MT5, Interactive Brokers, TOS, NinjaTrader, Tradovate, TradingView, Edgewonk, Tradervue, Manual**
-- Returns confidence scores + column mapping suggestions
-
-### edgeEngine.ts (553 lines)
-- `runEdgeAnalysis(trades, dimensions)` — Full statistical edge analysis
-- `buildGenericMatrix(trades, rowDim, colDim)` — 2D aggregation matrix
-- `computeReportInsights(matrix)` — Generates insight text
-- `computeTradingScore(trades)` — Composite discipline/performance score
-- `computeImprovedScore(current, matrix)` — Projected improved score
-- Statistical tests: t-test significance, win rate, profit factor, expectancy
+### 3. Documentation Page (/docs)
+- Sticky sidebar navigation with 6 sections:
+  1. Getting Started — Installation (Windows/Mac), first run, licensing
+  2. Trade Entry — 3-phase logging system overview, Quick Entry form
+  3. Edge Discovery — How it works, reading heatmaps, cross-analysis
+  4. Formulas & Data Lab — Creating formula fields, available variables, examples (Kelly Criterion, Risk-Adjusted Return, Expectancy)
+  5. Journals & Funded Accounts — Multi-journal setup, FTMO/Topstep/5ers rule presets, compliance tracking
+  6. FAQ — Same 8 questions from home page
+- Deep-linkable via URL slugs (e.g., /docs/getting-started)
 
 ---
 
-## Styling Architecture
+### 4. Tools Page (/tools)
+Free interactive trading calculators and simulators, organized in two sections:
 
-### CSS File (index.css — 878 lines)
-Single file covers ALL styles, organized by section:
-- Reset + fonts + body (lines 1-5)
-- Navbar (9-27)
-- Collage Cards (29-45)
-- Hero + Card Stack (54-224)
-- Section Shared (235-256)
-- Feature Sections (258-end)
-- Each home section has its own CSS block (MostTrack, Dashboard, Edge, etc.)
-- Pricing, Testimonials, CTA, Footer, Docs
-- 5 responsive breakpoints: 900px, 768px, 600px, 480px (with nested mobile-first adjustments)
+**Calculators (7 tools):**
+1. **Position Size Calculator** — Calculate position size based on account balance, risk %, stop loss distance
+2. **Risk/Reward Calculator** — Calculate risk-reward ratio from entry, stop, and target
+3. **Kelly Criterion Calculator** — Optimal position sizing using Kelly formula
+4. **Expectancy Calculator** — Average R-multiple expectancy across trades
+5. **Break-Even Calculator** — Trades needed to recover from a drawdown
+6. **Growth/Compounding Calculator** — Account growth projection with compounding
+7. **Funded Account Calculator** — Challenge profit target and drawdown calculations
 
-### Inline Styles
-Sub-pages (Tools, EdgePage) use **heavy inline styling** with JS constants for colors. They also inject `<style>` tags for responsive rules targeting specific class names.
+**Simulators (3 tools):**
+1. **Strategy Survival Simulator** — Monte Carlo-style simulation showing strategy survival probability
+2. **Drawdown Forecaster** — Project potential drawdown scenarios
+3. **Trade Frequency Simulator** — Impact of trade frequency on performance
 
-### Tailwind CSS
-Tailwind is configured (tailwind.config in root) but only the `content` option is set — it generates almost no utility classes. The warning "The `content` option in your Tailwind CSS configuration is missing or empty" appears at build time.
-
----
-
-## Home Section Order (as of latest App.tsx)
-
-1. `<Hero />`
-2. `<MostTrackSection />`
-3. `<EdgeDiscoverySection />`
-4. `<CrossAnalyzeSection />`
-5. `<DashboardSection />`
-6. `<CsvImportSection />`
-7. `<HundredTradesCtaSection />`
-8. `<PricingSection />`
-9. `<TradeLoggingSection />`
-10. `<ChartsCollage />`
-11. `<Testimonials />`
-12. `<TrustBar />`
-13. `<WhyDesktop />`
-14. `<DataLabSection />`
-15. `<ThemeSettingsSection />`
-16. `<FinalCTA />`
+Each tool has interactive forms with visual charts and results cards.
 
 ---
 
-## Key Observations for LLM Context
-
-1. **No React Router** — Navigation is managed via `useState` in App.tsx. All pages share a single URL (`/`), no deep-linking.
-
-2. **Massive inline styles** — Tools.tsx (1106 lines) and EdgePage.tsx (942 lines) contain almost all styling inline with color constants. This makes them very long.
-
-3. **CSS is a single file** — `index.css` at 878 lines with all responsive breakpoints in one place. No CSS modules, no CSS-in-JS.
-
-4. **DiscoverEdgeSection.tsx is orphaned** — Imported nowhere, likely a leftover.
-
-5. **Tailwind is unused** — Installed as dependency but generates no meaningful CSS. The build shows a warning about missing content configuration.
-
-6. **Chart data is deterministic** — Seeded PRNG (seed 42) ensures data is consistent across renders. All data generators live in `src/data/chartData.ts`.
-
-7. **Edge engine is statistical** — `edgeEngine.ts` does real computation (t-test, win rate, profit factor, expectancy). It's not just mock data.
-
-8. **Broker detection is rule-based** — `brokerDetect.ts` uses column name pattern matching, not ML.
-
-9. **No backend** — Everything runs client-side. The "Get NOYRIS" buttons link to an external URL.
-
-10. **framer-motion is installed but imported nowhere** — Listed in package.json but unused across the entire codebase.
-
-11. **Build output is manually chunked** — `vendor-recharts` and `vendor-framer` are separate chunks (though framer is unused).
-
-12. **Color constants are duplicated** — Tools.tsx, EdgePage.tsx, and some sections define their own `TXT`, `MUTED`, `ACCENT` etc. constants rather than importing from a shared theme file.
+### 5. Edge Discovery Page (/edge)
+An interactive wizard with 4 phases:
+1. **Upload Phase** — Drag-and-drop CSV/TSV file upload zone. Auto-detects broker (MT4, MT5, IBKR, TOS, NinjaTrader, Tradovate, TradingView, Edgewonk, Tradervue, Manual) with confidence percentage. Sample data button for testing.
+2. **Map Phase** — Shows detected columns mapped to NOYRIS 14 standard trade fields. Users can adjust mappings.
+3. **Results Phase** — Shows:
+   - Trading Efficiency Score gauge
+   - Locked analysis grids: Session×Day Heatmap, Pair×Direction Heatmap
+   - Key insights text
+   - "Analyze your own trades" CTA
+4. **Error Phase** — Error display if import fails
 
 ---
 
-## Build & Run
+## Overall Visual Design (user-facing)
 
-```bash
-npm run dev      # Start Vite dev server
-npm run build    # TypeScript check + production build
-npm run preview  # Preview production build
-```
-
-Build output goes to `dist/`. Chunk size warning limit set to 700 KB.
+- **Color scheme:** Warm off-white page background, dark green cards, green accent for positive/profit, red for negative/loss, amber for warnings
+- **Typography:** Headings in elegant serif font, body text in clean sans-serif
+- **Layout:** Alternating left-right layouts for feature sections, full-width sections with dividers
+- **Tone:** Direct, confident, trader-focused. Speaks to the pain of spreadsheet tracking and the need for data-driven trading decisions.
+- **Key message:** Your trades contain the answer to what works and what doesn't — NOYRIS finds it automatically. One-time payment, desktop app, fully offline, no subscriptions.

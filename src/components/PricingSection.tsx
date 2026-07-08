@@ -1,9 +1,10 @@
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
-import { DARK_GREEN, DARK_ACCENT } from '../theme'
+import { useThemeColors } from '../theme'
 import { ArrowRight } from "lucide-react";
 
 export default function PricingSection() {
   const ref = useScrollAnimation()
+  const C = useThemeColors()
 
   return (
     <section className="pricing-section fade-in" id="pricing" ref={ref} aria-label="Pricing">
@@ -14,7 +15,7 @@ export default function PricingSection() {
             One payment.<br />
             <em>Yours forever.</em>
           </h2>
-          <p style={{ fontSize: '0.85rem', color: DARK_GREEN, lineHeight: 1.7 }}>
+          <p style={{ fontSize: '0.9rem', color: C.DARK_GREEN, lineHeight: 1.7 }}>
             No subscriptions. No monthly fees. No price hikes.
             Pay once and own NOYRIS for life — including every future update.
           </p>
@@ -23,8 +24,8 @@ export default function PricingSection() {
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', flexWrap: 'wrap' }}>
             <div className="price-amount"><sup>$</sup>249</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-              <span style={{ fontSize: '1.4rem', color: '#5a7a3a', textDecoration: 'line-through', fontWeight: 500 }}>$599</span>
-              <span style={{ fontSize: '0.65rem', fontWeight: 700, color: DARK_ACCENT, background: 'rgba(156,192,106,0.15)', padding: '2px 10px', borderRadius: 100, letterSpacing: '0.04em' }}>FOUNDING PRICE</span>
+              <span style={{ fontSize: '1.4rem', color: C.DARK_MUTED, textDecoration: 'line-through', fontWeight: 500 }}>$599</span>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: C.DARK_ACCENT, background: 'rgba(156,192,106,0.15)', padding: '0.125rem 0.625rem', borderRadius: 100, letterSpacing: '0.12em' }}>FOUNDING PRICE</span>
             </div>
           </div>
           <div className="price-note">One-time · Lifetime license · All platforms</div>
@@ -40,7 +41,7 @@ export default function PricingSection() {
           <button className="price-btn" onClick={() => window.open('https://noyris.app', '_blank')} aria-label="Get NOYRIS for $249">
             Get NOYRIS for $249 <ArrowRight size={14} />
           </button>
-          <p style={{ fontSize: '0.75rem', color: '#5a7a3a', textAlign: 'center', marginTop: '0.8rem', letterSpacing: '0.02em' }}>
+          <p style={{ fontSize: '0.75rem', color: C.DARK_MUTED, textAlign: 'center', marginTop: '0.8rem', letterSpacing: '0.02em' }}>
             30-day money-back guarantee
           </p>
         </div>
