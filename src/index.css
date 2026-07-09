@@ -1114,3 +1114,20 @@ footer::before{
   .footer-links{gap:0.8rem;}
   .footer-links a{font-size:0.7rem;}
 }
+
+/* ── Pricing Page ── */
+.pricing-cards .pricing-card{transition:transform 0.2s,box-shadow 0.2s;}
+.pricing-cards .pricing-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.08);}
+.pricing-cards .pricing-card--featured:hover{box-shadow:0 12px 48px rgba(28,39,20,0.35);}
+
+/* ── Refund Page ── */
+.refund-page ul{margin:0;}
+.refund-page section h2{margin-bottom:12px;}
+
+/* ── Rate Limit Modal ── */
+@media(max-width:600px){
+  .pricing-cards{grid-template-columns:1fr!important;}
+  .pricing-comparison{padding:0 1rem 3rem!important;}
+  .pricing-comparison [style*="grid-template-columns: 2fr 1fr 1fr"]{grid-template-columns:1.5fr 0.75fr 0.75fr!important;}
+  .pricing-page-header{padding:4rem 1.5rem 2rem!important;}
+}

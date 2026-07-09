@@ -1,10 +1,12 @@
-import { useState, useRef, useMemo } from 'react'
+import { useState, useRef, useMemo, useEffect, useCallback } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { parseCSV, parseJSON, OUR_FIELDS, convertRowsToTradesWithMapping } from '../lib/csvParser'
 import { detectBroker } from '../lib/brokerDetect'
 import {
   runEdgeAnalysis, buildGenericMatrix,
   computeReportInsights,
 } from '../lib/edgeEngine'
+import { canRunEdgeAnalysis, recordEdgeAnalysis, getRemainingAnalyses, getResetTime, MAX_ANALYSES } from '../lib/rateLimit'
 import type { BrokerDetectResult } from '../lib/brokerDetect'
 import type { Trade, EdgeAnalysisResult } from '../lib/edgeEngine'
 
@@ -20,6 +22,7 @@ type Phase = 'upload' | 'map' | 'results' | 'error'
 
 export default function EdgePage() {
   const C = useThemeColors()
+  const navigate = useNavigate()
   const inputRef = useRef<HTMLInputElement>(null)
   const [phase, setPhase] = useState<Phase>('upload')
   const [headers, setHeaders] = useState<string[]>([])
@@ -30,6 +33,16 @@ export default function EdgePage() {
   const [result, setResult] = useState<EdgeAnalysisResult | null>(null)
   const [error, setError] = useState('')
   const [fileName, setFileName] = useState('')
+  const [remaining, setRemaining] = useState(() => getRemainingAnalyses())
+  const [showLimitModal, setShowLimitModal] = useState(false)
+  const [resetTime, setResetTime] = useState<Date | null>(null)
+
+  const refreshRemaining = useCallback(() => {
+    setRemaining(getRemainingAnalyses())
+    setResetTime(getResetTime())
+  }, [])
+
+  useEffect(() => { refreshRemaining() }, [refreshRemaining])
 
   const insights = useMemo(() => {
     if (!result || trades.length === 0) return null
@@ -108,9 +121,16 @@ export default function EdgePage() {
   }
 
   function runAnalysisWith(tradeData: { date: string; pair: string; direction: 'Long' | 'Short'; pnl: number; strategy?: string; session?: string }[], label: string) {
+    if (!canRunEdgeAnalysis()) {
+      refreshRemaining()
+      setShowLimitModal(true)
+      return
+    }
     try {
       const withIds: Trade[] = tradeData.map((t, i) => ({ ...t, id: i + 1, resultR: t.pnl }))
       const analysis = runEdgeAnalysis(withIds)
+      recordEdgeAnalysis()
+      refreshRemaining()
       setTrades(withIds)
       setResult(analysis)
       setFileName(label)
@@ -222,6 +242,15 @@ export default function EdgePage() {
           <p style={{ fontSize: 14, color: C.MUTED2, lineHeight: 1.6, maxWidth: 560, margin: '0 auto' }}>
           Upload your broker CSV and discover your winning and losing trading patterns — powered by the same statistical engine as the desktop app.
         </p>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 12, marginBottom: 4 }}>
+          <span style={{
+            fontSize: 12, fontWeight: 600, color: remaining > 0 ? C.ACCENT : C.LOSS,
+            background: remaining > 0 ? `${C.ACCENT}12` : `${C.LOSS}12`,
+            padding: '0.25rem 0.75rem', borderRadius: 100, letterSpacing: '0.03em',
+          }}>
+            {remaining > 0 ? `${remaining} of ${MAX_ANALYSES} free analyses remaining today` : 'Daily limit reached'}
+          </span>
+        </div>
         <div className="edge-step-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0, marginTop: 24, marginBottom: 24 }}>
           {STEPS.map((s, i) => (
             <div key={s.num} style={{ display: 'flex', alignItems: 'center' }}>
@@ -280,6 +309,69 @@ export default function EdgePage() {
           <ErrorPhase error={error} onRetry={reset} />
         )}
     </main>
+
+      {/* Rate Limit Modal */}
+      {showLimitModal && (
+        <div style={{
+          position: 'fixed', inset: 0, zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)',
+        }} onClick={() => setShowLimitModal(false)}>
+          <div style={{
+            background: C.CARD, borderRadius: 20, padding: '2.5rem',
+            maxWidth: 440, width: '90%', textAlign: 'center',
+            border: `1px solid ${C.BORDER2}`,
+            boxShadow: '0 20px 60px rgba(0,0,0,0.2)',
+          }} onClick={(e) => e.stopPropagation()}>
+            <div style={{
+              width: 56, height: 56, borderRadius: '50%', margin: '0 auto 16px',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              background: `${C.LOSS}15`, border: `2px solid ${C.LOSS}30`,
+            }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={C.LOSS} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 20, fontWeight: 700, color: C.TXT, marginBottom: 8 }}>
+              Daily limit reached
+            </h3>
+            <p style={{ fontSize: 14, color: C.MUTED2, lineHeight: 1.6, marginBottom: 8 }}>
+              You've used all {MAX_ANALYSES} free Edge Discovery analyses today.
+              {resetTime && (
+                <> Resets {resetTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.</>
+              )}
+            </p>
+            <p style={{ fontSize: 13, color: C.MUTED2, lineHeight: 1.6, marginBottom: 20 }}>
+              Get NOYRIS for unlimited Edge Discovery, 14 chart types, Risk Governor, and more.
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <button
+                onClick={() => { setShowLimitModal(false); navigate('/pricing') }}
+                style={{
+                  width: '100%', fontFamily: "'Playfair Display', serif", fontSize: 14, fontWeight: 700,
+                  color: '#1c2714', background: 'linear-gradient(135deg, #9cc06a, #b8d888)',
+                  border: 'none', padding: '0.85rem', borderRadius: 100, cursor: 'pointer',
+                  letterSpacing: '0.02em',
+                }}
+              >
+                Get NOYRIS — $249
+              </button>
+              <button
+                onClick={() => setShowLimitModal(false)}
+                style={{
+                  width: '100%', fontSize: 13, fontWeight: 500,
+                  color: C.MUTED2, background: 'transparent',
+                  border: `1px solid ${C.BORDER2}`, padding: '0.7rem', borderRadius: 100,
+                  cursor: 'pointer',
+                }}
+              >
+                Maybe later
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

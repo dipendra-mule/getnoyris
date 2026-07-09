@@ -18,7 +18,7 @@ export default function FinalCTA() {
         Get NOYRIS — $249 lifetime <ArrowRight size={14} />
       </button>
       <p style={{ marginTop: '1.5rem', fontSize: '0.8rem' }}>
-        Desktop app · 100% offline · 30-day guarantee
+        Desktop app · 100% offline · 7-day guarantee
       </p>
     </section>
   )

@@ -1,5 +1,8 @@
+import { useNavigate } from 'react-router-dom'
+
 export default function Footer() {
   const year = new Date().getFullYear()
+  const navigate = useNavigate()
   return (
     <footer role="contentinfo">
       <div className="footer">
@@ -8,6 +11,8 @@ export default function Footer() {
         <a href="https://noyris.app/docs" target="_blank" rel="noopener noreferrer">Documentation</a>
         <a href="https://noyris.app/changelog" target="_blank" rel="noopener noreferrer">Changelog</a>
         <a href="https://noyris.app/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+        <span style={{ cursor: 'pointer' }} onClick={() => { navigate('/pricing'); window.scrollTo(0, 0) }}>Pricing</span>
+        <span style={{ cursor: 'pointer' }} onClick={() => { navigate('/refund-policy'); window.scrollTo(0, 0) }}>Refund Policy</span>
       </div>
       <div>© {year} NOYRIS. v1.0.1</div>
       </div>

@@ -26,11 +26,8 @@ export default function Navbar() {
   }
 
   const handlePricing = () => {
-    if (location.pathname === '/') {
-      scrollTo('pricing')
-    } else {
-      navigate('/?scrollTo=pricing')
-    }
+    navigate('/pricing')
+    window.scrollTo(0, 0)
   }
 
   return (

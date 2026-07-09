@@ -21,6 +21,8 @@ import Footer from './components/Footer'
 const Docs = lazy(() => import('./pages/Docs'))
 const Tools = lazy(() => import('./pages/Tools'))
 const EdgePage = lazy(() => import('./pages/EdgePage'))
+const PricingPage = lazy(() => import('./pages/PricingPage'))
+const RefundPage = lazy(() => import('./pages/RefundPage'))
 
 function Gradient({ top, left, right, bottom, size = 600 }: { top?: string; left?: string; right?: string; bottom?: string; size?: number }) {
   return (
@@ -118,6 +120,8 @@ export default function App() {
           <Route path="/tools" element={<Tools />} />
           <Route path="/tools/:toolSlug" element={<Tools />} />
           <Route path="/edge" element={<EdgePage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/refund-policy" element={<RefundPage />} />
         </Routes>
       </Suspense>
       <Footer />

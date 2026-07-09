@@ -42,7 +42,7 @@ export default function PricingSection() {
             Get NOYRIS for $249 <ArrowRight size={14} />
           </button>
           <p style={{ fontSize: '0.75rem', color: C.DARK_MUTED, textAlign: 'center', marginTop: '0.8rem', letterSpacing: '0.02em' }}>
-            30-day money-back guarantee
+            7-day money-back guarantee
           </p>
         </div>
       </div>
